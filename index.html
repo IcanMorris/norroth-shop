@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Norroth Shop Browser</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#141414;color:#ddd;font:14px Arial,sans-serif}main{--page-padding:20px;width:calc(var(--table-width,820px) + var(--page-padding) + var(--page-padding) + var(--table-gutter,0px));max-width:100%;margin-inline:auto;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:12px var(--page-padding);gap:8px}h1{color:#d4b578;margin:0;font-size:26px;line-height:1.2}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-inline-end:var(--table-gutter,0px);flex:none}.controls h1{flex:0 0 auto;max-width:100%}input,select,button{background:#242424;color:#eee;border:1px solid #555;border-radius:5px;padding:10px;font:inherit;max-width:100%}input{flex:1;min-width:180px}button,select,summary{cursor:pointer}button:hover{background:#404040}#status{color:#aaa;font-size:13px;flex:1 1 140px;min-width:0;text-align:right;overflow-wrap:anywhere}#reset{flex:none;padding:4px 10px;line-height:18px;font-size:13px;white-space:nowrap}.table-region{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;position:relative}.table-heading{flex:none;min-width:0;position:relative;z-index:2;margin-inline-end:var(--table-gutter,0px);clip-path:inset(0 0 -100vh 0)}.table-container{overflow:auto;flex:1;min-height:0;scrollbar-gutter:stable}table{width:100%;max-width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap}th{position:sticky;top:0;z-index:1;background:#30291f;color:#d4b578;text-align:left;padding:0;vertical-align:top}th .sort-button{display:block;height:36px;line-height:18px;border:0;background:transparent;color:inherit;width:100%;text-align:left;padding:9px;border-radius:0;font-weight:bold;white-space:nowrap}th .sort-button:hover{background:#403726}th .sort-button::after{content:attr(data-sort-mark);display:inline-block;width:1em;text-align:center;font-size:10px}td{padding:9px;border-bottom:1px solid #303030}td:nth-child(1){white-space:nowrap;overflow-wrap:normal}td:nth-child(2){max-width:180px;white-space:normal;overflow-wrap:anywhere}td:nth-child(4){max-width:165px;white-space:normal;overflow-wrap:anywhere}tr:nth-child(even){background:#1c1c1c}tbody tr:hover{background:#333027}.muted-value{color:transparent}td:nth-child(3){text-align:right}th:nth-child(5),th:nth-child(6),th:nth-child(5) button,th:nth-child(6) button,td:nth-child(5),td:nth-child(6){text-align:center}@media(max-width:600px){main{--page-padding:10px;padding-block:10px;gap:8px}h1{font-size:21px}.controls h1{flex-basis:100%}#status{text-align:left}}
+*{box-sizing:border-box}body{margin:0;background:#141414;color:#ddd;font:14px Arial,sans-serif}main{--page-padding:20px;width:calc(var(--table-width,820px) + var(--page-padding) + var(--page-padding) + var(--table-gutter,0px));max-width:100%;margin-inline:auto;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:12px var(--page-padding);gap:8px}h1{color:#d4b578;margin:0;font-size:26px;line-height:1.2}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-inline-end:var(--table-gutter,0px);flex:none;position:relative;z-index:3}.controls h1{flex:0 0 auto;max-width:100%}input,select,button{background:#242424;color:#eee;border:1px solid #555;border-radius:5px;padding:10px;font:inherit;max-width:100%}input{flex:1;min-width:180px}button,select,summary{cursor:pointer}button:hover{background:#404040}#status{color:#aaa;font-size:13px;flex:1 1 100px;min-width:0;text-align:right;overflow-wrap:anywhere}#reset{flex:none;padding:4px 10px;line-height:18px;font-size:13px;white-space:nowrap}.table-region{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;position:relative}.table-heading{flex:none;min-width:0;position:relative;z-index:2;margin-inline-end:var(--table-gutter,0px);clip-path:inset(0 0 -100vh 0)}.table-container{overflow:auto;flex:1;min-height:0;scrollbar-gutter:stable}table{width:100%;max-width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap}th{position:sticky;top:0;z-index:1;background:#30291f;color:#d4b578;text-align:left;padding:0;vertical-align:top}th .sort-button{display:block;height:36px;line-height:18px;border:0;background:transparent;color:inherit;width:100%;text-align:left;padding:9px;border-radius:0;font-weight:bold;white-space:nowrap}th .sort-button:hover{background:#403726}th .sort-button::after{content:attr(data-sort-mark);display:inline-block;width:1em;text-align:center;font-size:10px}td{padding:9px;border-bottom:1px solid #303030}td:nth-child(1){white-space:nowrap;overflow-wrap:normal}td:nth-child(2){max-width:180px;white-space:normal;overflow-wrap:anywhere}td:nth-child(4){max-width:165px;white-space:normal;overflow-wrap:anywhere}tr:nth-child(even){background:#1c1c1c}tbody tr:hover{background:#333027}.muted-value{color:transparent}td:nth-child(3){text-align:right}th:nth-child(5),th:nth-child(6),th:nth-child(5) button,th:nth-child(6) button,td:nth-child(5),td:nth-child(6){text-align:center}@media(max-width:600px){main{--page-padding:10px;padding-block:10px;gap:8px}h1{font-size:21px}.controls h1{flex-basis:100%}#status{text-align:left}}
 .shop-picker{position:relative;min-width:150px}.shop-picker summary{list-style:none;background:#242424;color:#eee;border:1px solid #555;border-radius:5px;padding:10px;cursor:pointer}.shop-picker summary::-webkit-details-marker{display:none}.shop-picker summary::after{content:' ▾';float:right;margin-left:12px}.shop-menu{position:absolute;top:calc(100% + 4px);left:0;z-index:10;background:#242424;border:1px solid #555;border-radius:5px;padding:8px;min-width:220px;max-width:90vw;max-height:45vh;overflow:auto;box-shadow:0 6px 20px #0008}.shop-menu label{display:flex;align-items:center;gap:8px;padding:7px;cursor:pointer;white-space:nowrap}.shop-menu input{flex:none;min-width:0;margin:0;accent-color:#d4b578}.shop-actions{display:flex;gap:6px;margin-bottom:5px}.shop-actions button{padding:6px 9px}
 .item-picker{position:relative;display:flex;flex:1 1 240px;min-width:180px}
 .item-picker #search{flex:1 1 auto;min-width:0;width:0;border-radius:5px}
@@ -34,7 +34,16 @@ th:nth-child(4){min-width:150px}
 .header-table th{position:relative;top:auto}
 .data-table .sr-header th{position:relative;top:auto;min-width:0;height:0;padding:0;line-height:0;border:0}
 .data-table .sr-header span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-</style></head><body><main><div class="controls"><h1>Norroth Shop Browser</h1><div id="status" role="status">Loading shop data…</div><button id="reset">Reset filters</button></div><div class="table-region"><div class="table-heading" id="table-heading"><table class="header-table" id="header-table"><colgroup><col style="width:var(--column-0,195px)"><col style="width:var(--column-1,165px)"><col style="width:var(--column-2,70px)"><col style="width:var(--column-3,150px)"><col style="width:var(--column-4,100px)"><col style="width:var(--column-5,90px)"></colgroup><thead id="headers"><tr>
+/* The update details sit above the fixed filter header, without adding height. */
+.update-info{flex:none;color:#aaa;font-size:12px;white-space:nowrap;cursor:help;line-height:20px}
+.update-info[hidden]{display:none}
+.update-info:focus-visible{outline:1px solid #d4b578;outline-offset:3px;border-radius:2px}
+.update-dates{display:none;position:absolute;top:100%;right:0;width:max-content;max-width:100%;max-height:min(65vh,420px);overflow:auto;background:#242424;color:#ddd;border:1px solid #555;border-radius:5px;padding:8px 12px;box-shadow:0 6px 20px #0008;white-space:normal;cursor:default}
+.update-info:hover .update-dates,.update-info:focus-within .update-dates{display:block}
+.update-date-row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:5px 0}
+.update-date-row + .update-date-row{border-top:1px solid #353535}
+.update-date-row time{flex:none;color:#d4b578;font-variant-numeric:tabular-nums;white-space:nowrap}
+</style></head><body><main><div class="controls"><h1>Norroth Shop Browser</h1><div id="status" role="status">Loading shop data…</div><div id="update-info" class="update-info" tabindex="0" aria-describedby="shop-dates" hidden><span id="last-updated"></span><div id="shop-dates" class="update-dates" role="tooltip"></div></div><button id="reset">Reset filters</button></div><div class="table-region"><div class="table-heading" id="table-heading"><table class="header-table" id="header-table"><colgroup><col style="width:var(--column-0,195px)"><col style="width:var(--column-1,165px)"><col style="width:var(--column-2,70px)"><col style="width:var(--column-3,150px)"><col style="width:var(--column-4,100px)"><col style="width:var(--column-5,90px)"></colgroup><thead id="headers"><tr>
   <th scope="col" class="filter-header" aria-sort="none" id="sort-header-0"><button type="button" class="sort-button" id="sort-button-0">Item</button><div class="header-filter"><div id="item-picker" class="item-picker"><input id="search" type="text" placeholder="Search items…" aria-label="Search or select an item" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="item-options" autocomplete="off"><button type="button" id="item-clear" class="item-clear" aria-label="Clear item filter" title="Clear item filter" hidden disabled>×</button><div id="item-options" class="item-menu" role="listbox" aria-label="Items" hidden></div></div></div></th>
   <th scope="col" class="filter-header" aria-sort="none" id="sort-header-1"><button type="button" class="sort-button" id="sort-button-1">Shop</button><div class="header-filter"><details id="shop" class="shop-picker"><summary><span id="shop-label">All shops</span></summary><div class="shop-menu"><div class="shop-actions"><button id="shop-all" type="button">Select all</button><button id="shop-none" type="button">Clear all</button></div><div id="shop-options"></div></div></details></div></th>
   <th scope="col" aria-sort="none" id="sort-header-2"><button type="button" class="sort-button" id="sort-button-2">Cost</button></th>
@@ -112,7 +121,7 @@ function readManifest(data) {
     }
     names.add(lowerName);
     files.add(lowerFile);
-    return { name, file: shop.file, defaultEnabled: shop.defaultEnabled };
+    return { name, file: shop.file, defaultEnabled: shop.defaultEnabled, last_change: shop.last_change };
   });
 }
 
@@ -156,6 +165,29 @@ async function fetchFile(url) {
   return response;
 }
 
+function renderShopDates(manifest) {
+  const validDate = date => typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) &&
+    !Number.isNaN(Date.parse(date)) && new Date(date).toISOString().slice(0, 10) === date;
+  const dates = manifest.map(s => s.last_change).filter(validDate).sort();
+  const latest = dates[dates.length - 1];
+  $('last-updated').textContent = latest ? 'Last updated ' + latest : 'Last updated: unknown';
+  const fragment = document.createDocumentFragment();
+  [...manifest].sort((a, b) => a.name.localeCompare(b.name)).forEach(shop => {
+    const row = document.createElement('div');
+    row.className = 'update-date-row';
+    const name = document.createElement('span');
+    name.textContent = shop.name;
+    const valid = validDate(shop.last_change);
+    const date = document.createElement(valid ? 'time' : 'span');
+    if (valid) date.dateTime = shop.last_change;
+    date.textContent = valid ? shop.last_change : 'Unknown';
+    row.append(name, date);
+    fragment.append(row);
+  });
+  $('shop-dates').replaceChildren(fragment);
+  $('update-info').hidden = !manifest.length;
+}
+
 async function loadData() {
   if (loading) return;
   loading = true;
@@ -174,6 +206,7 @@ async function loadData() {
     populateShops();
     populate('currency', 3, 'All currencies');
     fitTableWidth();
+    renderShopDates(manifest);
   } catch (e) {
     loadError = 'Could not load shop data: ' + e.message +
       (rows.length ? '. Showing previously loaded data.' : '. Reload the page to try again.');
