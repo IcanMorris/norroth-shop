@@ -1,0 +1,70 @@
+{
+  "version": 1,
+  "shops": [
+    {
+      "file": "arena.csv",
+      "name": "Arena",
+      "defaultEnabled": true
+    },
+    {
+      "file": "abyssal_tower.csv",
+      "name": "Abyssal Tower",
+      "defaultEnabled": true
+    },
+    {
+      "file": "celestial_market.csv",
+      "name": "Celestial Market",
+      "defaultEnabled": true
+    },
+    {
+      "file": "dock.csv",
+      "name": "Dock",
+      "defaultEnabled": true
+    },
+    {
+      "file": "event.csv",
+      "name": "Event",
+      "defaultEnabled": true
+    },
+    {
+      "file": "event_winterdays.csv",
+      "name": "Event | Winterdays",
+      "defaultEnabled": false
+    },
+    {
+      "file": "guild.csv",
+      "name": "Guild",
+      "defaultEnabled": true
+    },
+    {
+      "file": "laurels.csv",
+      "name": "Laurels",
+      "defaultEnabled": true
+    },
+    {
+      "file": "merchant_l10.csv",
+      "name": "Merchant L10",
+      "defaultEnabled": true
+    },
+    {
+      "file": "merchant_l20.csv",
+      "name": "Merchant L20",
+      "defaultEnabled": true
+    },
+    {
+      "file": "merchant_l30.csv",
+      "name": "Merchant L30",
+      "defaultEnabled": true
+    },
+    {
+      "file": "merchant_l40.csv",
+      "name": "Merchant L40",
+      "defaultEnabled": true
+    },
+    {
+      "file": "merchant_l50.csv",
+      "name": "Merchant L50",
+      "defaultEnabled": true
+    }
+  ]
+}

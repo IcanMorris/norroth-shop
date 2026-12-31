@@ -1,0 +1,10 @@
+Item,Cost,Currency,Daily limit,Quantity,SortKey,Old Price
+Small Rejuvenation Potion,10,Golden Laurels,,2,z - Item - Potion - t2,
+Small Health Potion,10,Golden Laurels,,2,z - Item - Potion - t2,
+Small Mana Potion,10,Golden Laurels,,2,z - Item - Potion - t2,
+Rarity Token (Tier 2),3,Rarity Token (Tier 1),,1,,
+Iron Strongbox,3,Copper Strongbox,,1,z - Item - Strongbox - t2,
+Iron Key,3,Copper Key,,1,Key - t2,
+Copper Key,1,Iron Key,,1,Key - t1,
+Reroll Dice (Tier 2),3,Reroll Dice (Tier 1),,1,Reoll Dice,
+Reroll Dice (Tier 2),1,Lucky Charm,,3,Reoll Dice,

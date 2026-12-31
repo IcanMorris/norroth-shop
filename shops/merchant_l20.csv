@@ -1,0 +1,10 @@
+Item,Cost,Currency,Daily limit,Quantity,SortKey,Old Price
+Medium Rejuvenation Potion,15,Golden Laurels,,2,z - Item - Potion - t3,
+Medium Health Potion,15,Golden Laurels,,2,z - Item - Potion - t3,
+Medium Mana Potion,15,Golden Laurels,,2,z - Item - Potion - t3,
+Rarity Token (Tier 3),3,Rarity Token (Tier 2),,1,,
+Bronze Strongbox,3,Iron Strongbox,,1,z - Item - Strongbox - t3,
+Bronze Key,3,Iron Key,,1,Key - t3,
+Iron Key,1,Bronze Key,,1,Key - t2,
+Reroll Dice (Tier 3),3,Reroll Dice (Tier 2),,1,Reoll Dice,
+Reroll Dice (Tier 3),2,Lucky Charm,,3,Reoll Dice,

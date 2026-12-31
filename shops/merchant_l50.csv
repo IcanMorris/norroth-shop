@@ -1,0 +1,12 @@
+Item,Cost,Currency,Daily limit,Quantity,SortKey,Old Price
+Grand Rejuvenation Potion,30,Golden Laurels,,2,z - Item - Potion - t6,
+Grand Health Potion,30,Golden Laurels,,2,z - Item - Potion - t6,
+Grand Mana Potion,30,Golden Laurels,,2,z - Item - Potion - t6,
+Rarity Token (Tier 6),3,Rarity Token (Tier 5),,1,,
+Valentaal Strongbox,3,Mithril Strongbox,,1,z - Item - Strongbox - t6,
+Valentaal Key,3,Mithril Key,,1,Key - t6,
+Mithril Key,1,Valentaal Key,,1,Key - t5,
+Reroll Dice (Tier 6),3,Reroll Dice (Tier 5),,1,Reoll Dice,
+Reroll Dice (Tier 6),5,Lucky Charm,,3,Reoll Dice,
+Legendary Upgrade Token,10,Legendary Upgrade Fragment,,1,,
+Relic Upgrade Token,10,Relic Upgrade Fragment,,1,,

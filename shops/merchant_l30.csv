@@ -1,0 +1,10 @@
+Item,Cost,Currency,Daily limit,Quantity,SortKey,Old Price
+Large Rejuvenation Potion,20,Golden Laurels,,2,z - Item - Potion - t4,
+Large Health Potion,20,Golden Laurels,,2,z - Item - Potion - t4,
+Large Mana Potion,20,Golden Laurels,,2,z - Item - Potion - t4,
+Rarity Token (Tier 4),3,Rarity Token (Tier 3),,1,,
+Steel Strongbox,3,Bronze Strongbox,,1,z - Item - Strongbox - t4,
+Steel Key,3,Bronze Key,,1,Key - t4,
+Bronze Key,1,Steel Key,,1,Key - t3,
+Reroll Dice (Tier 4),3,Reroll Dice (Tier 3),,1,Reoll Dice,
+Reroll Dice (Tier 4),3,Lucky Charm,,3,Reoll Dice,

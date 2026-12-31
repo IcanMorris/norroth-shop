@@ -1,0 +1,11 @@
+Item,Cost,Currency,Daily limit,Quantity,SortKey,Old Price
+Greater Rejuvenation Potion,25,Golden Laurels,,2,z - Item - Potion - t5,
+Greater Health Potion,25,Golden Laurels,,2,z - Item - Potion - t5,
+Greater Mana Potion,25,Golden Laurels,,2,z - Item - Potion - t5,
+Rarity Token (Tier 5),3,Rarity Token (Tier 4),,1,,
+Mithril Strongbox,3,Steel Strongbox,,1,z - Item - Strongbox - t5,
+Mithril Key,3,Steel Key,,1,Key - t5,
+Steel Key,1,Mithril Key,,1,Key - t4,
+Reroll Dice (Tier 5),3,Reroll Dice (Tier 4),,1,Reoll Dice,
+Reroll Dice (Tier 5),4,Lucky Charm,,3,Reoll Dice,
+Legendary Upgrade Token,10,Legendary Upgrade Fragment,,1,,
