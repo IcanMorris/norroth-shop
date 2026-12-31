@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Norroth Shop Browser</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#141414;color:#ddd;font:14px Arial,sans-serif}main{--page-padding:20px;width:calc(var(--table-width,820px) + var(--page-padding) + var(--page-padding) + var(--table-gutter,0px));max-width:100%;margin-inline:auto;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:12px var(--page-padding);gap:8px}h1{color:#d4b578;margin:0;font-size:26px;line-height:1.2}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-inline-end:var(--table-gutter,0px);flex:none;position:relative;z-index:3}.controls h1{flex:0 0 auto;max-width:100%}input,select,button{background:#242424;color:#eee;border:1px solid #555;border-radius:5px;padding:10px;font:inherit;max-width:100%}input{flex:1;min-width:180px}button,select,summary{cursor:pointer}button:hover{background:#404040}#status{color:#aaa;font-size:13px;flex:1 1 100px;min-width:0;text-align:right;overflow-wrap:anywhere}#reset{flex:none;padding:4px 10px;line-height:18px;font-size:13px;white-space:nowrap}.table-region{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;position:relative}.table-heading{flex:none;min-width:0;position:relative;z-index:2;margin-inline-end:var(--table-gutter,0px);clip-path:inset(0 0 -100vh 0)}.table-container{overflow:auto;flex:1;min-height:0;scrollbar-gutter:stable}table{width:100%;max-width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap}th{position:sticky;top:0;z-index:1;background:#30291f;color:#d4b578;text-align:left;padding:0;vertical-align:top}th .sort-button{display:block;height:36px;line-height:18px;border:0;background:transparent;color:inherit;width:100%;text-align:left;padding:9px;border-radius:0;font-weight:bold;white-space:nowrap}th .sort-button:hover{background:#403726}th .sort-button::after{content:attr(data-sort-mark);display:inline-block;width:1em;text-align:center;font-size:10px}td{padding:9px;border-bottom:1px solid #303030}td:nth-child(1){white-space:nowrap;overflow-wrap:normal}td:nth-child(2){max-width:180px;white-space:normal;overflow-wrap:anywhere}td:nth-child(4){max-width:165px;white-space:normal;overflow-wrap:anywhere}tr:nth-child(even){background:#1c1c1c}tbody tr:hover{background:#333027}.muted-value{color:transparent}td:nth-child(3){text-align:right}th:nth-child(5),th:nth-child(6),th:nth-child(5) button,th:nth-child(6) button,td:nth-child(5),td:nth-child(6){text-align:center}@media(max-width:600px){main{--page-padding:10px;padding-block:10px;gap:8px}h1{font-size:21px}.controls h1{flex-basis:100%}#status{text-align:left}}
+*{box-sizing:border-box}body{margin:0;background:#141414;color:#ddd;font:14px Arial,sans-serif}main{--page-padding:20px;width:calc(var(--table-width,820px) + var(--page-padding) + var(--page-padding) + var(--table-gutter,0px));max-width:100%;margin-inline:auto;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:12px var(--page-padding);gap:8px}h1{color:#d4b578;margin:0;font-size:26px;line-height:1.2}.controls{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;margin-inline-end:var(--table-gutter,0px);flex:none;position:relative;z-index:3}.controls h1{flex:0 0 auto;max-width:100%}input,select,button{background:#242424;color:#eee;border:1px solid #555;border-radius:5px;padding:10px;font:inherit;max-width:100%}input{flex:1;min-width:180px}button,select,summary{cursor:pointer}button:hover{background:#404040}#status{color:#aaa;font-size:13px;flex:1 1 100px;min-width:0;text-align:right;overflow-wrap:anywhere}#reset{flex:none;padding:4px 10px;line-height:18px;font-size:13px;white-space:nowrap}.table-region{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;position:relative}.table-heading{flex:none;min-width:0;position:relative;z-index:2;margin-inline-end:var(--table-gutter,0px);clip-path:inset(0 0 -100vh 0)}.table-container{overflow:auto;flex:1;min-height:0;scrollbar-gutter:stable}table{width:100%;max-width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap}th{position:sticky;top:0;z-index:1;background:#30291f;color:#d4b578;text-align:left;padding:0;vertical-align:top}th .sort-button{display:block;height:36px;line-height:18px;border:0;background:transparent;color:inherit;width:100%;text-align:left;padding:9px;border-radius:0;font-weight:bold;white-space:nowrap}th .sort-button:hover{background:#403726}th .sort-button::after{content:attr(data-sort-mark);display:inline-block;width:1em;text-align:center;font-size:10px}td{padding:9px;border-bottom:1px solid #303030}td:nth-child(1){white-space:nowrap;overflow-wrap:normal}td:nth-child(2){white-space:nowrap;overflow-wrap:normal}td:nth-child(4){max-width:165px;white-space:normal;overflow-wrap:anywhere}tr:nth-child(even){background:#1c1c1c}tbody tr:hover{background:#333027}.muted-value{color:transparent}td:nth-child(3){text-align:right}th:nth-child(5),th:nth-child(6),th:nth-child(5) button,th:nth-child(6) button,td:nth-child(5),td:nth-child(6){text-align:center}@media(max-width:600px){main{--page-padding:10px;padding-block:10px;gap:8px}h1{font-size:21px}.controls h1{flex-basis:100%}#status{text-align:left}}
 .shop-picker{position:relative;min-width:150px}.shop-picker summary{list-style:none;background:#242424;color:#eee;border:1px solid #555;border-radius:5px;padding:10px;cursor:pointer}.shop-picker summary::-webkit-details-marker{display:none}.shop-picker summary::after{content:' ▾';float:right;margin-left:12px}.shop-menu{position:absolute;top:calc(100% + 4px);left:0;z-index:10;background:#242424;border:1px solid #555;border-radius:5px;padding:8px;min-width:220px;max-width:90vw;max-height:45vh;overflow:auto;box-shadow:0 6px 20px #0008}.shop-menu label{display:flex;align-items:center;gap:8px;padding:7px;cursor:pointer;white-space:nowrap}.shop-menu input{flex:none;min-width:0;margin:0;accent-color:#d4b578}.shop-actions{display:flex;gap:6px;margin-bottom:5px}.shop-actions button{padding:6px 9px}
 .item-picker{position:relative;display:flex;flex:1 1 240px;min-width:180px}
 .item-picker #search{flex:1 1 auto;min-width:0;width:0;border-radius:5px}
@@ -14,7 +14,7 @@
 @media(max-width:600px){.controls .item-picker{flex:1 1 100%;min-width:0}}
 .filter-header{vertical-align:top}
 th:nth-child(1){min-width:195px}
-th:nth-child(2){min-width:165px}
+th:nth-child(2){min-width:220px}
 th:nth-child(4){min-width:150px}
 .header-filter{padding:0 6px 6px;color:#eee;font-weight:normal}
 .header-filter .item-picker,.header-filter .shop-picker{width:100%;min-width:0}
@@ -43,14 +43,35 @@ th:nth-child(4){min-width:150px}
 .update-date-row{display:flex;justify-content:space-between;align-items:baseline;gap:20px;padding:5px 0}
 .update-date-row + .update-date-row{border-top:1px solid #353535}
 .update-date-row time{flex:none;color:#d4b578;font-variant-numeric:tabular-nums;white-space:nowrap}
-</style></head><body><main><div class="controls"><h1>Norroth Shop Browser</h1><div id="status" role="status">Loading shop data…</div><div id="update-info" class="update-info" tabindex="0" aria-describedby="shop-dates" hidden><span id="last-updated"></span><div id="shop-dates" class="update-dates" role="tooltip"></div></div><button id="reset">Reset filters</button></div><div class="table-region"><div class="table-heading" id="table-heading"><table class="header-table" id="header-table"><colgroup><col style="width:var(--column-0,195px)"><col style="width:var(--column-1,165px)"><col style="width:var(--column-2,70px)"><col style="width:var(--column-3,150px)"><col style="width:var(--column-4,100px)"><col style="width:var(--column-5,90px)"></colgroup><thead id="headers"><tr>
+
+.bundle-trigger{display:inline;padding:0;border:0;border-radius:2px;background:none;color:inherit;font:inherit;line-height:inherit;text-align:inherit;white-space:nowrap;text-decoration:underline dotted #b99b62;text-underline-offset:3px;cursor:help;max-width:none}
+.bundle-trigger:hover,.bundle-trigger:focus-visible,.bundle-trigger[aria-expanded="true"]{background:none;color:#f0d7a2;outline:none}
+.bundle-trigger:focus-visible{outline:1px solid #d4b578;outline-offset:3px}
+.bundle-popover{position:fixed;z-index:50;width:max-content;max-width:min(440px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;padding:12px 14px;background:#242424;color:#ddd;border:1px solid #746347;border-radius:6px;box-shadow:0 6px 24px #000b;font-size:13px;line-height:1.45;overflow-wrap:anywhere;overscroll-behavior:contain}
+.bundle-popover[hidden]{display:none}
+.bundle-popover-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:8px}
+.bundle-popover-title{font-size:14px;color:#e3c88e;font-weight:bold}
+.bundle-popover-close{flex:none;padding:0 5px;border:0;background:none;color:#aaa;font-size:19px;line-height:19px}
+.bundle-popover-close:hover{color:#fff}
+.bundle-contents{list-style:none;padding:0;margin:0}
+.bundle-contents li{display:flex;align-items:baseline;gap:12px;justify-content:space-between;padding:4px 0}
+.bundle-contents li+li{border-top:1px solid #39352e}
+.bundle-quantity{flex:none;color:#e3c88e;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bundle-version+.bundle-version{border-top:1px solid #514a3d;margin-top:10px;padding-top:10px}
+.bundle-price{font-size:15px;font-weight:bold;color:#edce8f;display:flex;flex-wrap:wrap;align-items:baseline;gap:7px}
+.bundle-price del{color:#aaa;font-size:12px;font-weight:normal}
+.bundle-tag{font-size:11px;line-height:1.5;color:#b9c9a6;margin-left:auto;font-weight:normal}
+.bundle-tag.ended{color:#aaa}
+.bundle-date{font-size:12px;color:#bcbcbc;margin-top:4px}
+.bundle-note{font-size:12px;color:#aaa;margin:7px 0 0}
+</style></head><body><main><div class="controls"><h1>Norroth Shop Browser</h1><div id="status" role="status">Loading shop data…</div><div id="update-info" class="update-info" tabindex="0" aria-describedby="shop-dates" hidden><span id="last-updated"></span><div id="shop-dates" class="update-dates" role="tooltip"></div></div><button id="reset">Reset filters</button></div><div class="table-region"><div class="table-heading" id="table-heading"><table class="header-table" id="header-table"><colgroup><col style="width:var(--column-0,195px)"><col style="width:var(--column-1,220px)"><col style="width:var(--column-2,70px)"><col style="width:var(--column-3,150px)"><col style="width:var(--column-4,100px)"><col style="width:var(--column-5,90px)"></colgroup><thead id="headers"><tr>
   <th scope="col" class="filter-header" aria-sort="none" id="sort-header-0"><button type="button" class="sort-button" id="sort-button-0">Item</button><div class="header-filter"><div id="item-picker" class="item-picker"><input id="search" type="text" placeholder="Search items…" aria-label="Search or select an item" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="item-options" autocomplete="off"><button type="button" id="item-clear" class="item-clear" aria-label="Clear item filter" title="Clear item filter" hidden disabled>×</button><div id="item-options" class="item-menu" role="listbox" aria-label="Items" hidden></div></div></div></th>
   <th scope="col" class="filter-header" aria-sort="none" id="sort-header-1"><button type="button" class="sort-button" id="sort-button-1">Shop</button><div class="header-filter"><details id="shop" class="shop-picker"><summary><span id="shop-label">All shops</span></summary><div class="shop-menu"><div class="shop-actions"><button id="shop-all" type="button">Select all</button><button id="shop-none" type="button">Clear all</button></div><div id="shop-options"></div></div></details></div></th>
   <th scope="col" aria-sort="none" id="sort-header-2"><button type="button" class="sort-button" id="sort-button-2">Cost</button></th>
   <th scope="col" class="filter-header" aria-sort="none" id="sort-header-3"><button type="button" class="sort-button" id="sort-button-3">Currency</button><div class="header-filter"><select id="currency" aria-label="Currency"><option value="">All currencies</option></select></div></th>
   <th scope="col" aria-sort="none" id="sort-header-4"><button type="button" class="sort-button" id="sort-button-4">Daily limit</button></th>
   <th scope="col" aria-sort="none" id="sort-header-5"><button type="button" class="sort-button" id="sort-button-5">Quantity</button></th>
-</tr></thead></table></div><div class="table-container" id="table-container" tabindex="0" role="region" aria-label="Shop offers"><table class="data-table"><colgroup><col style="width:var(--column-0,195px)"><col style="width:var(--column-1,165px)"><col style="width:var(--column-2,70px)"><col style="width:var(--column-3,150px)"><col style="width:var(--column-4,100px)"><col style="width:var(--column-5,90px)"></colgroup><thead class="sr-header"><tr><th scope="col"><span>Item</span></th><th scope="col"><span>Shop</span></th><th scope="col"><span>Cost</span></th><th scope="col"><span>Currency</span></th><th scope="col"><span>Daily limit</span></th><th scope="col"><span>Quantity</span></th></tr></thead><tbody id="results"></tbody></table></div></div></main>
+</tr></thead></table></div><div class="table-container" id="table-container" tabindex="0" role="region" aria-label="Shop offers"><table class="data-table"><colgroup><col style="width:var(--column-0,195px)"><col style="width:var(--column-1,220px)"><col style="width:var(--column-2,70px)"><col style="width:var(--column-3,150px)"><col style="width:var(--column-4,100px)"><col style="width:var(--column-5,90px)"></colgroup><thead class="sr-header"><tr><th scope="col"><span>Item</span></th><th scope="col"><span>Shop</span></th><th scope="col"><span>Cost</span></th><th scope="col"><span>Currency</span></th><th scope="col"><span>Daily limit</span></th><th scope="col"><span>Quantity</span></th></tr></thead><tbody id="results"></tbody></table></div></div></main><div id="bundle-popover" class="bundle-popover" role="dialog" aria-modal="false" aria-labelledby="bundle-popover-title" hidden></div>
 <script>
 'use strict';
 
@@ -70,6 +91,10 @@ let loadError = '';
 let exactItem = null;
 let itemMenuAll = false;
 let activeItem = -1;
+const bundleFile = 'celestial_market_bundles.csv';
+const rowMeta = new WeakMap();
+let bundleHistory = new Map(), bundleHistoryError = '';
+let bundleAnchor = null, bundlePinned = false, bundleHideTimer = null;
 
 function parseCSV(text) {
   text = text.replace(/^\uFEFF/, '');
@@ -148,7 +173,9 @@ function readShopCSV(text, shop) {
     if (!item.trim() || !cost.trim() || !currency.trim()) {
       throw new Error(shop.file + ': missing item, cost or currency in record ' + (i + 2));
     }
-    return [{ row: [item, shop.name, cost, currency, limit, quantity], key: sortKey.trim() ? sortKey : item }];
+    const row = [item, shop.name, cost, currency, limit, quantity];
+    rowMeta.set(row, {file: shop.file, oldPrice: record[columns.indexOf('old price')] || ''});
+    return [{ row, key: sortKey.trim() ? sortKey : item }];
   });
 }
 
@@ -201,6 +228,7 @@ async function loadData() {
       readShopCSV(await (await fetchFile('./shops/' + shop.file)).text(), shop)
     ));
     const nextRows = entries.flat().sort(compareDefault).map(entry => entry.row);
+    await loadBundleHistory(manifest);
     shops = manifest;
     rows = nextRows;
     populateShops();
@@ -262,6 +290,16 @@ function fitTableWidth() {
     headerRow.append(th);
   });
   headerRow.children[0].style.minWidth = measureItemFilterWidth() + 'px';
+  // Fit the longest shop name with room for the dropdown arrow and padding.
+  const shopSummary = $('shop').querySelector('summary');
+  const shopStyle = getComputedStyle(shopSummary);
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (ctx) {
+    ctx.font = [shopStyle.fontStyle, shopStyle.fontWeight, shopStyle.fontSize, shopStyle.fontFamily].join(' ');
+    const width = Math.max(0, ...shops.map(s => ctx.measureText(s.name).width));
+    headerRow.children[1].style.minWidth = Math.max(220, Math.ceil(width + 52)) + 'px';
+  }
   head.append(headerRow);
   const body = document.createElement('tbody');
   rows.forEach(row => {
@@ -458,7 +496,247 @@ function compareColumn(a, b) {
   return x.localeCompare(y, undefined, { numeric: true, sensitivity: 'base' }) * sortDirection;
 }
 
+
+function bundleNameKey(name) {
+  return String(name ?? '').trim().normalize('NFC').toLowerCase();
+}
+
+async function loadBundleHistory(manifest) {
+  bundleHistory = new Map();
+  bundleHistoryError = '';
+  if (!manifest.some(s => s.file === bundleFile)) return;
+  try {
+    const data = await (await fetchFile('./shops/bundle-history.json')).json();
+    if (data.version !== 1 || !Array.isArray(data.bundles)) throw new Error('Invalid bundle history');
+    for (const b of data.bundles) {
+      if (!b || typeof b.item !== 'string' || !Array.isArray(b.contents) ||
+          !['ACTIVE', 'ENDED'].includes(b.status)) continue;
+      const key = bundleNameKey(b.item);
+      if (!bundleHistory.has(key)) bundleHistory.set(key, []);
+      bundleHistory.get(key).push(b);
+    }
+    for (const entries of bundleHistory.values()) {
+      entries.sort((a,b) => String(b.first_seen ?? '').localeCompare(String(a.first_seen ?? '')));
+    }
+  } catch (e) {
+    // A missing history file should never prevent the other shops from loading.
+    bundleHistoryError = 'Bundle details could not be loaded.';
+    console.warn(e);
+  }
+}
+
+function bundleNumber(value, fallback = '') {
+  if (value === undefined || value === null || value === '') return fallback;
+  const n = Number(String(value).replace(/,/g,''));
+  return Number.isFinite(n) ? n : String(value);
+}
+
+function currentBundleVersions(row) {
+  const versions = bundleHistory.get(bundleNameKey(row[0])) || [];
+  const meta = rowMeta.get(row);
+  return versions.filter(b => b.status === 'ACTIVE' &&
+    bundleNameKey(b.currency) === bundleNameKey(row[3]) &&
+    bundleNumber(b.cost) === bundleNumber(row[2]) &&
+    bundleNumber(b.old_price) === bundleNumber(meta?.oldPrice) &&
+    bundleNumber(b.daily_limit) === bundleNumber(row[4]) &&
+    bundleNumber(b.quantity, 1) === bundleNumber(row[5], 1));
+}
+
+function bundleFormatNumber(value) {
+  const n = bundleNumber(value);
+  return typeof n === 'number' ? new Intl.NumberFormat().format(n) : String(n);
+}
+
+function bundleDisplayDate(value) {
+  if (typeof value !== 'string' || !value) return '';
+  // Date-only manual values are calendar dates, not UTC instants.
+  if (/^\d{4}-\d{2}-\d{2}$/.test(value)) {
+    const d = new Date(value + 'T12:00:00Z');
+    if (!Number.isNaN(+d)) return new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeZone:'UTC'}).format(d);
+  }
+  if (/^\d{4}-\d{2}-\d{2}T.*Z$/.test(value)) {
+    const d = new Date(value);
+    if (!Number.isNaN(+d)) return new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'}).format(d);
+  }
+  return value;
+}
+
+function bundleElement(tag, className, value) {
+  const el = document.createElement(tag);
+  if (className) el.className = className;
+  if (value != null) el.textContent = value;
+  return el;
+}
+
+function bundleDateLine(parent, label, value, raw = false) {
+  if (value) parent.append(bundleElement('div','bundle-date',label + ': ' + (raw ? value : bundleDisplayDate(value))));
+}
+
+function bundlePriceLine(b) {
+  const price = bundleElement('div','bundle-price');
+  if (b.old_price != null && b.old_price !== '' && bundleNumber(b.old_price) !== bundleNumber(b.cost)) {
+    price.append(bundleElement('del','',bundleFormatNumber(b.old_price)));
+  }
+  price.append(bundleElement('span','',bundleFormatNumber(b.cost) + ' ' + b.currency));
+  return price;
+}
+
+function renderBundleContents(parent,row) {
+  const matches = currentBundleVersions(row);
+  if (!matches.length) {
+    parent.append(bundleElement('p','bundle-note',bundleHistoryError || 'No matching current bundle contents recorded.'));
+    return;
+  }
+  if (matches.length > 1) parent.append(bundleElement('p','bundle-note','Multiple recorded versions match this offer.'));
+  for (const b of matches) {
+    const version = bundleElement('section','bundle-version');
+    if (matches.length > 1) version.append(bundlePriceLine(b));
+    const list = bundleElement('ul','bundle-contents');
+    for (const p of b.contents) {
+      if (!p || typeof p.item !== 'string') continue;
+      const li = bundleElement('li','');
+      li.append(bundleElement('span','',p.item),bundleElement('span','bundle-quantity',bundleFormatNumber(p.quantity) + ' ×'));
+      list.append(li);
+    }
+    if (!list.children.length) version.append(bundleElement('p','bundle-note','No contents recorded.'));
+    else version.append(list);
+    parent.append(version);
+  }
+}
+
+function renderBundlePriceHistory(parent,row) {
+  const versions = bundleHistory.get(bundleNameKey(row[0])) || [];
+  if (!versions.length) {
+    parent.append(bundleElement('p','bundle-note',bundleHistoryError || 'No price history recorded.'));
+    return;
+  }
+  const matches = new Set(currentBundleVersions(row));
+  const ordered = [...versions].sort((a,b) => Number(matches.has(b)) - Number(matches.has(a)) ||
+      String(b.first_seen ?? '').localeCompare(String(a.first_seen ?? '')));
+  for (const b of ordered) {
+    const version = bundleElement('section','bundle-version');
+    const price = bundlePriceLine(b);
+    price.append(bundleElement('span','bundle-tag' + (b.status === 'ENDED' ? ' ended' : ''),
+      matches.has(b) ? 'Current' : b.status === 'ACTIVE' ? 'Active' : 'Ended'));
+    version.append(price);
+    bundleDateLine(version,'Available from',b.available_from);
+    bundleDateLine(version,'Available until',b.available_until);
+    bundleDateLine(version,'First seen',b.first_seen);
+    bundleDateLine(version,'Last seen',b.last_seen);
+    bundleDateLine(version,'First absent',b.first_absent);
+    bundleDateLine(version,'Listed expiration (source)',b.source_expiration,true);
+    parent.append(version);
+  }
+  parent.append(bundleElement('p','bundle-note','Observation dates show when offers were seen, not necessarily their exact availability dates.'));
+}
+
+function cancelBundleHide() {
+  clearTimeout(bundleHideTimer);
+  bundleHideTimer = null;
+}
+
+function closeBundlePopover(restoreFocus = false) {
+  cancelBundleHide();
+  const anchor = bundleAnchor;
+  bundleAnchor = null;
+  bundlePinned = false;
+  $('bundle-popover').hidden = true;
+  if (anchor) anchor.setAttribute('aria-expanded','false');
+  if (restoreFocus && anchor?.isConnected) {
+    // Focus restoration must not immediately reopen the dismissed popover.
+    anchor.dataset.suppressBundleFocus = 'true';
+    anchor.focus({preventScroll:true});
+    delete anchor.dataset.suppressBundleFocus;
+  }
+}
+
+function scheduleBundleHide() {
+  cancelBundleHide();
+  if (!bundlePinned) bundleHideTimer = setTimeout(() => {
+    const pop = $('bundle-popover');
+    if (!bundlePinned && !pop.matches(':hover') && !pop.contains(document.activeElement) &&
+        !bundleAnchor?.matches(':hover')) closeBundlePopover();
+  },160);
+}
+
+function positionBundlePopover() {
+  if (!bundleAnchor || $('bundle-popover').hidden) return;
+  const pop = $('bundle-popover');
+  const a = bundleAnchor.getBoundingClientRect();
+  const viewport = $('table-container').getBoundingClientRect();
+  if (!bundleAnchor.isConnected || a.bottom < viewport.top || a.top > viewport.bottom ||
+      a.right < viewport.left || a.left > viewport.right) {closeBundlePopover();return;}
+  const margin = 10, gap = 7;
+  pop.style.maxHeight = 'calc(100dvh - 20px)';
+  const rect = pop.getBoundingClientRect();
+  const below = window.innerHeight - a.bottom - gap - margin;
+  const above = a.top - gap - margin;
+  const useBelow = below >= rect.height || below >= above;
+  const available = useBelow ? below : above;
+  pop.style.maxHeight = Math.max(70, available) + 'px';
+  const height = pop.getBoundingClientRect().height;
+  const top = useBelow ? a.bottom + gap : a.top - gap - height;
+  const left = Math.min(Math.max(margin,a.left),Math.max(margin,window.innerWidth - rect.width - margin));
+  pop.style.left = left + 'px';
+  pop.style.top = Math.max(margin,Math.min(top,window.innerHeight-height-margin)) + 'px';
+}
+
+function showBundlePopover(anchor,row,kind,pinned=false) {
+  cancelBundleHide();
+  if (bundleAnchor === anchor && !$('bundle-popover').hidden) {
+    bundlePinned = bundlePinned || pinned;return;
+  }
+  if (bundlePinned && !pinned) return;
+  closeBundlePopover();
+  const pop = $('bundle-popover');
+  bundleAnchor = anchor;
+  bundlePinned = pinned;
+  anchor.setAttribute('aria-expanded','true');
+  const head = bundleElement('div','bundle-popover-head');
+  const title = bundleElement('div','bundle-popover-title',kind === 'contents' ? row[0] + ' — contents' : row[0] + ' — price history');
+  title.id = 'bundle-popover-title';
+  const close = bundleElement('button','bundle-popover-close','×');
+  close.type = 'button';
+  close.setAttribute('aria-label','Close bundle details');
+  close.addEventListener('click',() => closeBundlePopover(true));
+  head.append(title,close);
+  pop.replaceChildren(head);
+  if (kind === 'contents') renderBundleContents(pop,row);
+  else renderBundlePriceHistory(pop,row);
+  pop.hidden = false;
+  pop.scrollTop = 0;
+  positionBundlePopover();
+}
+
+function bindBundleTrigger(button,row,kind) {
+  button.addEventListener('pointerenter',e => {
+    if (e.pointerType === 'mouse' || e.pointerType === 'pen') showBundlePopover(button,row,kind);
+  });
+  button.addEventListener('pointerleave',scheduleBundleHide);
+  button.addEventListener('focus',() => {
+    if (!button.dataset.suppressBundleFocus && button.matches(':focus-visible')) showBundlePopover(button,row,kind);
+  });
+  button.addEventListener('blur',scheduleBundleHide);
+  button.addEventListener('click',() => {
+    if (bundleAnchor === button && bundlePinned) closeBundlePopover();
+    else showBundlePopover(button,row,kind,true);
+  });
+}
+
+$('bundle-popover').addEventListener('pointerenter',cancelBundleHide);
+$('bundle-popover').addEventListener('pointerleave',scheduleBundleHide);
+$('bundle-popover').addEventListener('focusout',scheduleBundleHide);
+document.addEventListener('pointerdown',e => {
+  if (bundleAnchor && !bundleAnchor.contains(e.target) && !$('bundle-popover').contains(e.target)) closeBundlePopover();
+});
+document.addEventListener('keydown',e => {
+  if (e.key === 'Escape' && bundleAnchor) closeBundlePopover(true);
+});
+$('table-container').addEventListener('scroll',positionBundlePopover,{passive:true});
+window.addEventListener('resize',positionBundlePopover);
+
 function render() {
+  closeBundlePopover();
   const q = $('search').value.trim().toLowerCase();
   const currency = $('currency').value;
   const filtered = rows.filter(r =>
@@ -488,7 +766,19 @@ function render() {
     r.forEach((v, i) => {
       const td = document.createElement('td');
       td.textContent = v;
-      if ((i === 0 && v === previous) || (i === 5 && Number(v) === 1)) {
+      const isBundle = rowMeta.get(r)?.file === bundleFile;
+      if (isBundle && (i === 0 || i === 2)) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'bundle-trigger';
+        button.textContent = v;
+        button.setAttribute('aria-haspopup', 'dialog');
+        button.setAttribute('aria-controls', 'bundle-popover');
+        button.setAttribute('aria-expanded', 'false');
+        button.setAttribute('aria-label', (i === 0 ? 'Bundle contents: ' : 'Price history: ') + r[0] + (i === 2 ? ', ' + v + ' ' + r[3] : ''));
+        bindBundleTrigger(button, r, i === 0 ? 'contents' : 'history');
+        td.replaceChildren(button);
+      } else if ((i === 0 && v === previous) || (i === 5 && Number(v) === 1)) {
         td.className = 'muted-value';
         td.title = v;
       }
