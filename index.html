@@ -561,6 +561,16 @@ function bundleDisplayDate(value) {
   return value;
 }
 
+// Manual availability is source-local calendar data, not a UTC timestamp.
+// Omit conventional day-boundary times, retaining genuine intraday times.
+function bundleManualDate(value) {
+  const match = /^(\d{4}-\d{2}-\d{2})(?:[ T](\d{2}:\d{2}:\d{2}))?$/.exec(String(value ?? ''));
+  if (!match) return String(value ?? '');
+  const date = bundleDisplayDate(match[1]);
+  const time = match[2];
+  return !time || ['00:00:00','00:00:01','23:59:59'].includes(time) ? date : date + ', ' + time;
+}
+
 function bundleElement(tag, className, value) {
   const el = document.createElement(tag);
   if (className) el.className = className;
@@ -619,15 +629,28 @@ function renderBundlePriceHistory(parent,row) {
     price.append(bundleElement('span','bundle-tag' + (b.status === 'ENDED' ? ' ended' : ''),
       matches.has(b) ? 'Current' : b.status === 'ACTIVE' ? 'Active' : 'Ended'));
     version.append(price);
-    bundleDateLine(version,'Available from',b.available_from);
-    bundleDateLine(version,'Available until',b.available_until);
-    bundleDateLine(version,'First seen',b.first_seen);
-    bundleDateLine(version,'Last seen',b.last_seen);
-    bundleDateLine(version,'First absent',b.first_absent);
-    bundleDateLine(version,'Listed expiration (source)',b.source_expiration,true);
+    // Prefer curated availability over observed timestamps. They are separate kinds of evidence.
+    if (b.available_from && b.available_until) {
+      const range = bundleElement('div','bundle-date','Availability: ' +
+        bundleManualDate(b.available_from) + ' – ' + bundleManualDate(b.available_until));
+      range.title = b.available_from + ' – ' + b.available_until;
+      version.append(range);
+    } else {
+      if (b.available_from) version.append(bundleElement('div','bundle-date','Available from: ' + bundleManualDate(b.available_from)));
+      else bundleDateLine(version,'First seen',b.first_seen);
+      if (b.available_until) version.append(bundleElement('div','bundle-date','Available until: ' + bundleManualDate(b.available_until)));
+      else if (b.source_expiration) {
+        const expiry = bundleElement('div','bundle-date','Listed expiration: ' + bundleManualDate(b.source_expiration));
+        expiry.title = b.source_expiration;
+        version.append(expiry);
+      } else {
+        bundleDateLine(version,'Last seen',b.last_seen);
+        bundleDateLine(version,'First absent',b.first_absent);
+      }
+    }
     parent.append(version);
   }
-  parent.append(bundleElement('p','bundle-note','Observation dates show when offers were seen, not necessarily their exact availability dates.'));
+  if (ordered.some(b => !b.available_from || !b.available_until)) parent.append(bundleElement('p','bundle-note','Observation dates show when offers were seen, not necessarily their exact availability dates.'));
 }
 
 function cancelBundleHide() {
