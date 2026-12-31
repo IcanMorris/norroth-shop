@@ -186,6 +186,23 @@
       "status": "ACTIVE",
       "daily_limit": null,
       "quantity": 1
+    },
+    {
+      "item": "Alchemist's Secret",
+      "currency": "Norroth Coins",
+      "cost": 212,
+      "old_price": null,
+      "contents": [],
+      "source_expiration": null,
+      "first_seen": null,
+      "last_seen": null,
+      "first_absent": null,
+      "available_from": "2011-11-11",
+      "available_until": "2012-12-12",
+      "status": "ENDED",
+      "daily_limit": null,
+      "quantity": 1,
+      "test_entry": true
     }
   ]
 }
