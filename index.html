@@ -25,15 +25,15 @@ th:nth-child(4){min-width:150px}
 .header-filter .shop-picker summary #shop-label{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis}
 .header-filter .shop-picker summary::after{float:none;flex:none;margin-left:0}
 .header-filter #search,.header-filter #currency,.header-filter .shop-picker summary,.header-filter .item-toggle,.header-filter .item-clear{height:34px;line-height:18px}
-.item-clear{flex:0 0 30px;border-radius:0;border-left:0;padding:0;text-align:center;font-size:18px}
-.item-clear:disabled{opacity:.4;cursor:default}
-.header-filter .item-toggle{flex:0 0 32px;padding:0;text-align:center}
+.item-clear{flex:0 0 22px;border-radius:0;border-left:0;padding:0;text-align:center;font-size:18px}
+.item-clear[hidden]{display:none}
+.header-filter .item-toggle{flex:0 0 22px;padding:0;text-align:center}
 
 .filter-header:focus-within,.filter-header:has(#shop[open]),.filter-header:has(#item-options:not([hidden])){z-index:5}
 .header-filter .shop-menu,.header-filter .item-menu{white-space:normal}
 .header-filter .shop-actions{flex-wrap:wrap}
 </style></head><body><main><h1>Norroth Shop Browser</h1><p>Compare items, shops, currencies and prices.</p><div class="controls"><div id="status" role="status">Loading shop data…</div><button id="reset">Reset filters</button></div><div class="table-container"><table><thead id="headers"><tr>
-  <th scope="col" class="filter-header" aria-sort="none" id="sort-header-0"><button type="button" class="sort-button" id="sort-button-0">Item</button><div class="header-filter"><div id="item-picker" class="item-picker"><input id="search" type="text" placeholder="Search items…" aria-label="Search or select an item" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="item-options" autocomplete="off"><button type="button" id="item-clear" class="item-clear" aria-label="Clear item filter" title="Clear item filter" disabled>×</button><button type="button" class="item-toggle" id="item-toggle" aria-label="Show all items" aria-expanded="false" aria-controls="item-options">▾</button><div id="item-options" class="item-menu" role="listbox" aria-label="Items" hidden></div></div></div></th>
+  <th scope="col" class="filter-header" aria-sort="none" id="sort-header-0"><button type="button" class="sort-button" id="sort-button-0">Item</button><div class="header-filter"><div id="item-picker" class="item-picker"><input id="search" type="text" placeholder="Search items…" aria-label="Search or select an item" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="item-options" autocomplete="off"><button type="button" id="item-clear" class="item-clear" aria-label="Clear item filter" title="Clear item filter" hidden disabled>×</button><button type="button" class="item-toggle" id="item-toggle" aria-label="Show all items" aria-expanded="false" aria-controls="item-options">▾</button><div id="item-options" class="item-menu" role="listbox" aria-label="Items" hidden></div></div></div></th>
   <th scope="col" class="filter-header" aria-sort="none" id="sort-header-1"><button type="button" class="sort-button" id="sort-button-1">Shop</button><div class="header-filter"><details id="shop" class="shop-picker"><summary><span id="shop-label">All shops</span></summary><div class="shop-menu"><div class="shop-actions"><button id="shop-all" type="button">Select all</button><button id="shop-none" type="button">Clear all</button></div><div id="shop-options"></div></div></details></div></th>
   <th scope="col" aria-sort="none" id="sort-header-2"><button type="button" class="sort-button" id="sort-button-2">Cost</button></th>
   <th scope="col" class="filter-header" aria-sort="none" id="sort-header-3"><button type="button" class="sort-button" id="sort-button-3">Currency</button><div class="header-filter"><select id="currency" aria-label="Currency"><option value="">All currencies</option></select></div></th>
@@ -385,7 +385,9 @@ function render() {
       ? (sortDirection === 1 ? 'ascending' : 'descending') : 'none');
     button.setAttribute('data-sort-mark', i === sortColumn ? (sortDirection === 1 ? '▲' : '▼') : '');
   });
-  $('item-clear').disabled = !$('search').value && exactItem === null;
+  const itemFilterActive = Boolean($('search').value) || exactItem !== null;
+  $('item-clear').hidden = !itemFilterActive;
+  $('item-clear').disabled = !itemFilterActive;
 
   const frag = document.createDocumentFragment();
   let previous = null;
