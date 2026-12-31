@@ -4,67 +4,80 @@
     {
       "file": "arena.csv",
       "name": "Arena",
-      "defaultEnabled": true
+      "defaultEnabled": true,
+      "last_change": "2026-12-30"
     },
     {
       "file": "abyssal_tower.csv",
       "name": "Abyssal Tower",
-      "defaultEnabled": true
+      "defaultEnabled": true,
+      "last_change": "2026-12-30"
     },
     {
       "file": "celestial_market.csv",
       "name": "Celestial Market",
-      "defaultEnabled": true
+      "defaultEnabled": true,
+      "last_change": "2026-12-30"
     },
     {
       "file": "dock.csv",
       "name": "Dock",
-      "defaultEnabled": true
+      "defaultEnabled": true,
+      "last_change": "2026-12-30"
     },
     {
       "file": "event.csv",
       "name": "Event",
-      "defaultEnabled": true
+      "defaultEnabled": true,
+      "last_change": "2026-12-30"
     },
     {
       "file": "event_winterdays.csv",
       "name": "Event | Winterdays",
-      "defaultEnabled": false
+      "defaultEnabled": false,
+      "last_change": "2026-12-30"
     },
     {
       "file": "guild.csv",
       "name": "Guild",
-      "defaultEnabled": true
+      "defaultEnabled": true,
+      "last_change": "2026-12-30"
     },
     {
       "file": "laurels.csv",
       "name": "Laurels",
-      "defaultEnabled": true
+      "defaultEnabled": true,
+      "last_change": "2026-12-30"
     },
     {
       "file": "merchant_l10.csv",
       "name": "Merchant L10",
-      "defaultEnabled": true
+      "defaultEnabled": true,
+      "last_change": "2026-12-30"
     },
     {
       "file": "merchant_l20.csv",
       "name": "Merchant L20",
-      "defaultEnabled": true
+      "defaultEnabled": true,
+      "last_change": "2026-12-30"
     },
     {
       "file": "merchant_l30.csv",
       "name": "Merchant L30",
-      "defaultEnabled": true
+      "defaultEnabled": true,
+      "last_change": "2026-12-30"
     },
     {
       "file": "merchant_l40.csv",
       "name": "Merchant L40",
-      "defaultEnabled": true
+      "defaultEnabled": true,
+      "last_change": "2026-12-30"
     },
     {
       "file": "merchant_l50.csv",
       "name": "Merchant L50",
-      "defaultEnabled": true
+      "defaultEnabled": true,
+      "last_change": "2026-12-30"
     }
   ]
 }
