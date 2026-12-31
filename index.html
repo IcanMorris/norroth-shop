@@ -6,15 +6,276 @@
 </style></head><body><main><h1>Norroth Shop Browser</h1><p>Compare items, shops, currencies and prices.</p><div class="controls"><input id="search" type="search" placeholder="Search items…" aria-label="Search items"><details id="shop" class="shop-picker"><summary id="shop-label">All shops</summary><div class="shop-menu"><div class="shop-actions"><button id="shop-all" type="button">Select all</button><button id="shop-none" type="button">Clear all</button></div><div id="shop-options"></div></div></details><select id="currency" aria-label="Currency"><option value="">All currencies</option></select><button id="reset">Reset filters</button><button id="refresh">Refresh data</button></div><div id="status" role="status">Loading shop data…</div><div class="table-container"><table><thead id="headers"></thead><tbody id="results"></tbody></table></div></main>
 <script>
 'use strict';
-const CSV_URL='https://docs.google.com/spreadsheets/d/e/2PACX-1vSI1Tt_6osOlmlidKoaLnOLUNKMSQhU3gPM1Vv05I6SDYg2_2Dg08bABJQgRVLgv_4m7SdFdr2JxzKq/pub?gid=0&single=true&output=csv';
-const $=id=>document.getElementById(id);let rows=[],headers=[],sortColumn=-1,sortDirection=1;let selectedShops=null,shopValues=[],useDefaultShops=true;
-const defaultShop=v=>!/^Event\s*\|/i.test(v.trim());
-function parseCSV(text){text=text.replace(/^\uFEFF/,'');let out=[],row=[],field='',quoted=false;for(let i=0;i<text.length;i++){const c=text[i];if(quoted){if(c==='"'){if(text[i+1]==='"'){field+='"';i++;}else quoted=false;}else field+=c;}else if(c==='"'&&field===''){quoted=true;}else if(c===','){row.push(field);field='';}else if(c==='\n'||c==='\r'){if(c==='\r'&&text[i+1]==='\n')i++;row.push(field);out.push(row);row=[];field='';}else field+=c;}if(quoted)throw Error('Incomplete CSV');if(field!==''||row.length){row.push(field);out.push(row);}return out;}
-async function loadData(){ $('refresh').disabled=true;$('status').textContent='Loading shop data…';try{const response=await fetch(CSV_URL,{cache:'no-store',credentials:'omit'});if(!response.ok)throw Error('HTTP '+response.status);const data=parseCSV(await response.text());const expected=['item','shop','cost','currency','daily limit','quantity'];if(!data.length||expected.some((v,i)=>String(data[0][i]||'').trim().toLowerCase()!==v))throw Error('Unexpected CSV headers');headers=data[0].slice(0,6);rows=data.slice(1).filter(r=>r[0]&&r[0].trim()).map(r=>headers.map((_,i)=>r[i]??''));populateShops();populate('currency',3,'All currencies');render();}catch(e){$('status').textContent='Could not load live data: '+e.message+'. Check the published CSV or try refreshing.';console.error(e);}finally{$('refresh').disabled=false;}}
-function populate(id,col,label){const el=$(id),old=el.value;const values=[...new Set(rows.map(r=>r[col]).filter(Boolean))].sort((a,b)=>a.localeCompare(b));el.replaceChildren(new Option(label,''),...values.map(v=>new Option(v,v)));if(values.includes(old))el.value=old;}
-function populateShops(){shopValues=[...new Set(rows.map(r=>r[1]).filter(Boolean))].sort((a,b)=>a.localeCompare(b));if(useDefaultShops)selectedShops=new Set(shopValues.filter(defaultShop));else if(selectedShops!==null)selectedShops=new Set(shopValues.filter(v=>selectedShops.has(v)));const options=$('shop-options');options.replaceChildren();shopValues.forEach(v=>{const label=document.createElement('label'),cb=document.createElement('input');cb.type='checkbox';cb.value=v;cb.checked=selectedShops===null||selectedShops.has(v);cb.onchange=()=>{useDefaultShops=false;selectedShops=new Set([...options.querySelectorAll('input:checked')].map(c=>c.value));if(selectedShops.size===shopValues.length)selectedShops=null;updateShopLabel();render();};label.append(cb,document.createTextNode(v));options.append(label);});updateShopLabel();}
-function updateShopLabel(){$('shop-label').textContent=(selectedShops===null||selectedShops.size===shopValues.length)?'All shops':selectedShops.size===0?'No shops selected':selectedShops.size===1?[...selectedShops][0]:selectedShops.size+' shops selected';}
-function setShops(all){useDefaultShops=false;selectedShops=all?null:new Set();populateShops();render();}
-function render(){const q=$('search').value.trim().toLowerCase(),currency=$('currency').value;const filtered=rows.filter(r=>r[0].toLowerCase().includes(q)&&(selectedShops===null||selectedShops.has(r[1]))&&(!currency||r[3]===currency));if(sortColumn>=0)filtered.sort((a,b)=>{const x=a[sortColumn],y=b[sortColumn];if(!x||!y)return !x&&!y?0:!x?1:-1;return x.localeCompare(y,undefined,{numeric:true,sensitivity:'base'})*sortDirection;});const hr=document.createElement('tr');headers.forEach((h,i)=>{const th=document.createElement('th'),b=document.createElement('button');th.scope='col';th.setAttribute('aria-sort',i===sortColumn?(sortDirection===1?'ascending':'descending'):'none');b.textContent=h+(i===sortColumn?(sortDirection===1?' ▲':' ▼'):'');b.onclick=()=>{sortDirection=sortColumn===i?-sortDirection:1;sortColumn=i;render();};th.append(b);hr.append(th);});$('headers').replaceChildren(hr);const frag=document.createDocumentFragment();let previous=null;filtered.forEach(r=>{const tr=document.createElement('tr');r.forEach((v,i)=>{const td=document.createElement('td');td.textContent=v;if((i===0&&v===previous)||(i===5&&Number(v)===1)){td.className='muted-value';td.title=v;}tr.append(td);});previous=r[0];frag.append(tr);});$('results').replaceChildren(frag);$('status').textContent=`${filtered.length} of ${rows.length} offers`;}
-$('search').addEventListener('input',render);$('shop-all').onclick=()=>setShops(true);$('shop-none').onclick=()=>setShops(false);document.addEventListener('click',e=>{if(!$('shop').contains(e.target))$('shop').open=false;});document.addEventListener('keydown',e=>{if(e.key==='Escape')$('shop').open=false;});$('currency').addEventListener('change',render);$('reset').onclick=()=>{$('search').value=$('currency').value='';useDefaultShops=true;selectedShops=null;populateShops();$('shop').open=false;sortColumn=-1;sortDirection=1;render();};$('refresh').onclick=loadData;loadData();
+
+const $ = id => document.getElementById(id);
+const headers = ['Item', 'Shop', 'Cost', 'Currency', 'Daily limit', 'Quantity'];
+const manifestUrl = './shops/manifest.json';
+
+let rows = [];
+let shops = [];
+let shopValues = [];
+let selectedShops = null;
+let useDefaultShops = true;
+let sortColumn = -1;
+let sortDirection = 1;
+let loading = false;
+let loadError = '';
+
+function parseCSV(text) {
+  text = text.replace(/^\uFEFF/, '');
+  const out = [];
+  let row = [], field = '', quoted = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (quoted) {
+      if (c === '"') {
+        if (text[i + 1] === '"') { field += '"'; i++; }
+        else quoted = false;
+      } else field += c;
+    } else if (c === '"' && field === '') {
+      quoted = true;
+    } else if (c === ',') {
+      row.push(field);
+      field = '';
+    } else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(field);
+      out.push(row);
+      row = [];
+      field = '';
+    } else field += c;
+  }
+  if (quoted) throw new Error('Incomplete CSV');
+  if (field !== '' || row.length) {
+    row.push(field);
+    out.push(row);
+  }
+  return out;
+}
+
+function readManifest(data) {
+  if (!data || data.version !== 1 || !Array.isArray(data.shops)) {
+    throw new Error('Unsupported or invalid shop manifest');
+  }
+  const names = new Set(), files = new Set();
+  return data.shops.map(shop => {
+    if (!shop || typeof shop.name !== 'string' || !shop.name.trim() ||
+        typeof shop.file !== 'string' || !/^[a-zA-Z0-9][a-zA-Z0-9_-]*\.csv$/.test(shop.file) ||
+        typeof shop.defaultEnabled !== 'boolean') {
+      throw new Error('Invalid entry in shop manifest');
+    }
+    const name = shop.name.trim();
+    const lowerName = name.toLowerCase(), lowerFile = shop.file.toLowerCase();
+    if (names.has(lowerName) || files.has(lowerFile)) {
+      throw new Error('Duplicate name or file in shop manifest: ' + name);
+    }
+    names.add(lowerName);
+    files.add(lowerFile);
+    return { name, file: shop.file, defaultEnabled: shop.defaultEnabled };
+  });
+}
+
+function readShopCSV(text, shop) {
+  const csv = parseCSV(text);
+  if (!csv.length) throw new Error(shop.file + ': empty CSV');
+  const columns = csv[0].map(value => value.trim().toLowerCase());
+  const fields = ['item', 'cost', 'currency', 'daily limit', 'quantity', 'sortkey'];
+  const indexes = fields.map(field => columns.indexOf(field));
+  if (indexes.slice(0, 3).some(index => index < 0)) {
+    throw new Error(shop.file + ': missing Item, Cost or Currency header');
+  }
+  if (fields.some(field => columns.filter(value => value === field).length > 1)) {
+    throw new Error(shop.file + ': duplicate column header');
+  }
+
+  return csv.slice(1).flatMap((record, i) => {
+    if (record.every(value => !value.trim())) return [];
+    if (record.length !== columns.length) {
+      throw new Error(shop.file + ': inconsistent field count in record ' + (i + 2));
+    }
+    const [item, cost, currency, limit, quantity, sortKey] =
+      indexes.map(index => index === -1 ? '' : record[index]);
+    if (!item.trim() || !cost.trim() || !currency.trim()) {
+      throw new Error(shop.file + ': missing item, cost or currency in record ' + (i + 2));
+    }
+    return [{ row: [item, shop.name, cost, currency, limit, quantity], key: sortKey.trim() ? sortKey : item }];
+  });
+}
+
+function compareDefault(a, b) {
+  // Match the master spreadsheet: SortKey (or Item), then Item, then Shop.
+  return a.key.localeCompare(b.key) ||
+    a.row[0].localeCompare(b.row[0]) ||
+    a.row[1].localeCompare(b.row[1]);
+}
+
+async function fetchFile(url) {
+  const response = await fetch(url, { cache: 'no-store', credentials: 'omit' });
+  if (!response.ok) throw new Error(url + ': HTTP ' + response.status);
+  return response;
+}
+
+async function loadData() {
+  if (loading) return;
+  loading = true;
+  loadError = '';
+  $('refresh').disabled = true;
+  $('status').textContent = 'Loading shop data…';
+  try {
+    const manifest = readManifest(await (await fetchFile(manifestUrl)).json());
+    // Resolve every CSV before replacing the current data. Never present a
+    // partially updated price comparison if one shop fails to load.
+    const entries = await Promise.all(manifest.map(async shop =>
+      readShopCSV(await (await fetchFile('./shops/' + shop.file)).text(), shop)
+    ));
+    const nextRows = entries.flat().sort(compareDefault).map(entry => entry.row);
+    shops = manifest;
+    rows = nextRows;
+    populateShops();
+    populate('currency', 3, 'All currencies');
+  } catch (e) {
+    loadError = 'Could not load shop data: ' + e.message +
+      (rows.length ? '. Showing previously loaded data.' : '. Try refreshing.');
+    console.error(e);
+  } finally {
+    loading = false;
+    $('refresh').disabled = false;
+    render();
+  }
+}
+
+function populate(id, col, label) {
+  const el = $(id), old = el.value;
+  const values = [...new Set(rows.map(r => r[col]).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b));
+  el.replaceChildren(new Option(label, ''), ...values.map(v => new Option(v, v)));
+  if (values.includes(old)) el.value = old;
+}
+
+function populateShops() {
+  shopValues = shops.map(shop => shop.name).sort((a, b) => a.localeCompare(b));
+  if (useDefaultShops) {
+    selectedShops = new Set(shops.filter(shop => shop.defaultEnabled).map(shop => shop.name));
+  } else if (selectedShops !== null) {
+    selectedShops = new Set(shopValues.filter(v => selectedShops.has(v)));
+  }
+  const options = $('shop-options');
+  options.replaceChildren();
+  shopValues.forEach(value => {
+    const label = document.createElement('label');
+    const cb = document.createElement('input');
+    cb.type = 'checkbox';
+    cb.value = value;
+    cb.checked = selectedShops === null || selectedShops.has(value);
+    cb.onchange = () => {
+      useDefaultShops = false;
+      selectedShops = new Set([...options.querySelectorAll('input:checked')].map(c => c.value));
+      if (selectedShops.size === shopValues.length) selectedShops = null;
+      updateShopLabel();
+      render();
+    };
+    label.append(cb, document.createTextNode(value));
+    options.append(label);
+  });
+  updateShopLabel();
+}
+
+function updateShopLabel() {
+  $('shop-label').textContent =
+    selectedShops === null || selectedShops.size === shopValues.length
+      ? 'All shops'
+      : selectedShops.size === 0
+        ? 'No shops selected'
+        : selectedShops.size === 1
+          ? [...selectedShops][0]
+          : selectedShops.size + ' shops selected';
+}
+
+function setShops(all) {
+  useDefaultShops = false;
+  selectedShops = all ? null : new Set();
+  populateShops();
+  render();
+}
+
+function compareColumn(a, b) {
+  const x = a[sortColumn], y = b[sortColumn];
+  if (!x || !y) return !x && !y ? 0 : !x ? 1 : -1;
+  if ([2, 4, 5].includes(sortColumn) && x.trim() && y.trim() &&
+      Number.isFinite(Number(x)) && Number.isFinite(Number(y))) {
+    return (Number(x) - Number(y)) * sortDirection;
+  }
+  return x.localeCompare(y, undefined, { numeric: true, sensitivity: 'base' }) * sortDirection;
+}
+
+function render() {
+  const q = $('search').value.trim().toLowerCase();
+  const currency = $('currency').value;
+  const filtered = rows.filter(r =>
+    r[0].toLowerCase().includes(q) &&
+    (selectedShops === null || selectedShops.has(r[1])) &&
+    (!currency || r[3] === currency)
+  );
+  if (sortColumn >= 0) filtered.sort(compareColumn);
+
+  const hr = document.createElement('tr');
+  headers.forEach((h, i) => {
+    const th = document.createElement('th'), b = document.createElement('button');
+    th.scope = 'col';
+    th.setAttribute('aria-sort', i === sortColumn
+      ? (sortDirection === 1 ? 'ascending' : 'descending') : 'none');
+    b.textContent = h + (i === sortColumn ? (sortDirection === 1 ? ' ▲' : ' ▼') : '');
+    b.onclick = () => {
+      sortDirection = sortColumn === i ? -sortDirection : 1;
+      sortColumn = i;
+      render();
+    };
+    th.append(b);
+    hr.append(th);
+  });
+  $('headers').replaceChildren(hr);
+
+  const frag = document.createDocumentFragment();
+  let previous = null;
+  filtered.forEach(r => {
+    const tr = document.createElement('tr');
+    r.forEach((v, i) => {
+      const td = document.createElement('td');
+      td.textContent = v;
+      if ((i === 0 && v === previous) || (i === 5 && Number(v) === 1)) {
+        td.className = 'muted-value';
+        td.title = v;
+      }
+      tr.append(td);
+    });
+    previous = r[0];
+    frag.append(tr);
+  });
+  $('results').replaceChildren(frag);
+  $('status').textContent = loading ? 'Loading shop data…' :
+    (loadError || filtered.length + ' of ' + rows.length + ' offers');
+}
+
+$('search').addEventListener('input', render);
+$('shop-all').onclick = () => setShops(true);
+$('shop-none').onclick = () => setShops(false);
+document.addEventListener('click', e => {
+  if (!$('shop').contains(e.target)) $('shop').open = false;
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') $('shop').open = false;
+});
+$('currency').addEventListener('change', render);
+$('reset').onclick = () => {
+  $('search').value = $('currency').value = '';
+  useDefaultShops = true;
+  selectedShops = null;
+  populateShops();
+  $('shop').open = false;
+  sortColumn = -1;
+  sortDirection = 1;
+  render();
+};
+$('refresh').onclick = loadData;
+loadData();
 </script></body></html>
