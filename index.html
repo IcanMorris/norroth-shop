@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Norroth Shop Browser</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#141414;color:#ddd;font:14px Arial,sans-serif}main{--page-padding:20px;width:calc(var(--table-width,820px) + var(--page-padding) + var(--page-padding) + var(--table-gutter,0px));max-width:100%;margin-inline:auto;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:var(--page-padding);gap:12px}h1{color:#d4b578;margin:0;font-size:26px}p{margin:0;color:#aaa}.controls{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:10px;margin-inline-end:var(--table-gutter,0px)}input,select,button{background:#242424;color:#eee;border:1px solid #555;border-radius:5px;padding:10px;font:inherit;max-width:100%}input{flex:1;min-width:180px}button,select,summary{cursor:pointer}button:hover{background:#404040}#status{color:#aaa;font-size:13px;flex:1 1 160px;margin-right:auto;overflow-wrap:anywhere}.table-container{overflow:auto;flex:1;min-height:0;scrollbar-gutter:stable}table{width:100%;max-width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap}th{position:sticky;top:0;z-index:1;background:#30291f;color:#d4b578;text-align:left;padding:0;vertical-align:top}th .sort-button{display:block;height:36px;line-height:18px;border:0;background:transparent;color:inherit;width:100%;text-align:left;padding:9px;border-radius:0;font-weight:bold;white-space:nowrap}th .sort-button:hover{background:#403726}th .sort-button::after{content:attr(data-sort-mark);display:inline-block;width:1em;text-align:center;font-size:10px}td{padding:9px;border-bottom:1px solid #303030}td:nth-child(1){white-space:nowrap;overflow-wrap:normal}td:nth-child(2){max-width:180px;white-space:normal;overflow-wrap:anywhere}td:nth-child(4){max-width:165px;white-space:normal;overflow-wrap:anywhere}tr:nth-child(even){background:#1c1c1c}tbody tr:hover{background:#333027}.muted-value{color:transparent}td:nth-child(3){text-align:right}th:nth-child(5),th:nth-child(6),th:nth-child(5) button,th:nth-child(6) button,td:nth-child(5),td:nth-child(6){text-align:center}@media(max-width:600px){main{--page-padding:10px;gap:8px}h1{font-size:21px}.controls>*{flex:1 1 40%;min-width:0}.controls input{flex-basis:100%}}
+*{box-sizing:border-box}body{margin:0;background:#141414;color:#ddd;font:14px Arial,sans-serif}main{--page-padding:20px;width:calc(var(--table-width,820px) + var(--page-padding) + var(--page-padding) + var(--table-gutter,0px));max-width:100%;margin-inline:auto;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:var(--page-padding);gap:12px}h1{color:#d4b578;margin:0;font-size:26px}p{margin:0;color:#aaa}.controls{display:flex;justify-content:flex-end;align-items:center;flex-wrap:wrap;gap:10px;margin-inline-end:var(--table-gutter,0px)}input,select,button{background:#242424;color:#eee;border:1px solid #555;border-radius:5px;padding:10px;font:inherit;max-width:100%}input{flex:1;min-width:180px}button,select,summary{cursor:pointer}button:hover{background:#404040}#status{color:#aaa;font-size:13px;flex:1 1 160px;margin-right:auto;overflow-wrap:anywhere}.table-region{display:flex;flex-direction:column;flex:1;min-height:0;min-width:0;position:relative}.table-heading{flex:none;min-width:0;position:relative;z-index:2;margin-inline-end:var(--table-gutter,0px);clip-path:inset(0 0 -100vh 0)}.table-container{overflow:auto;flex:1;min-height:0;scrollbar-gutter:stable}table{width:100%;max-width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap}th{position:sticky;top:0;z-index:1;background:#30291f;color:#d4b578;text-align:left;padding:0;vertical-align:top}th .sort-button{display:block;height:36px;line-height:18px;border:0;background:transparent;color:inherit;width:100%;text-align:left;padding:9px;border-radius:0;font-weight:bold;white-space:nowrap}th .sort-button:hover{background:#403726}th .sort-button::after{content:attr(data-sort-mark);display:inline-block;width:1em;text-align:center;font-size:10px}td{padding:9px;border-bottom:1px solid #303030}td:nth-child(1){white-space:nowrap;overflow-wrap:normal}td:nth-child(2){max-width:180px;white-space:normal;overflow-wrap:anywhere}td:nth-child(4){max-width:165px;white-space:normal;overflow-wrap:anywhere}tr:nth-child(even){background:#1c1c1c}tbody tr:hover{background:#333027}.muted-value{color:transparent}td:nth-child(3){text-align:right}th:nth-child(5),th:nth-child(6),th:nth-child(5) button,th:nth-child(6) button,td:nth-child(5),td:nth-child(6){text-align:center}@media(max-width:600px){main{--page-padding:10px;gap:8px}h1{font-size:21px}.controls>*{flex:1 1 40%;min-width:0}.controls input{flex-basis:100%}}
 .shop-picker{position:relative;min-width:150px}.shop-picker summary{list-style:none;background:#242424;color:#eee;border:1px solid #555;border-radius:5px;padding:10px;cursor:pointer}.shop-picker summary::-webkit-details-marker{display:none}.shop-picker summary::after{content:' ▾';float:right;margin-left:12px}.shop-menu{position:absolute;top:calc(100% + 4px);left:0;z-index:10;background:#242424;border:1px solid #555;border-radius:5px;padding:8px;min-width:220px;max-width:90vw;max-height:45vh;overflow:auto;box-shadow:0 6px 20px #0008}.shop-menu label{display:flex;align-items:center;gap:8px;padding:7px;cursor:pointer;white-space:nowrap}.shop-menu input{flex:none;min-width:0;margin:0;accent-color:#d4b578}.shop-actions{display:flex;gap:6px;margin-bottom:5px}.shop-actions button{padding:6px 9px}
 .item-picker{position:relative;display:flex;flex:1 1 240px;min-width:180px}
 .item-picker #search{flex:1 1 auto;min-width:0;width:0;border-radius:5px}
@@ -30,14 +30,18 @@ th:nth-child(4){min-width:150px}
 .filter-header:focus-within,.filter-header:has(#shop[open]),.filter-header:has(#item-options:not([hidden])){z-index:5}
 .header-filter .shop-menu,.header-filter .item-menu{white-space:normal}
 .header-filter .shop-actions{flex-wrap:wrap}
-</style></head><body><main><h1>Norroth Shop Browser</h1><p>Compare items, shops, currencies and prices.</p><div class="controls"><div id="status" role="status">Loading shop data…</div><button id="reset">Reset filters</button></div><div class="table-container"><table><colgroup><col id="item-column"><col span="5"></colgroup><thead id="headers"><tr>
+.header-table,.data-table{width:var(--table-width,820px);max-width:none;table-layout:fixed}
+.header-table th{position:relative;top:auto}
+.data-table .sr-header th{position:relative;top:auto;min-width:0;height:0;padding:0;line-height:0;border:0}
+.data-table .sr-header span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+</style></head><body><main><h1>Norroth Shop Browser</h1><p>Compare items, shops, currencies and prices.</p><div class="controls"><div id="status" role="status">Loading shop data…</div><button id="reset">Reset filters</button></div><div class="table-region"><div class="table-heading" id="table-heading"><table class="header-table" id="header-table"><colgroup><col style="width:var(--column-0,195px)"><col style="width:var(--column-1,165px)"><col style="width:var(--column-2,70px)"><col style="width:var(--column-3,150px)"><col style="width:var(--column-4,100px)"><col style="width:var(--column-5,90px)"></colgroup><thead id="headers"><tr>
   <th scope="col" class="filter-header" aria-sort="none" id="sort-header-0"><button type="button" class="sort-button" id="sort-button-0">Item</button><div class="header-filter"><div id="item-picker" class="item-picker"><input id="search" type="text" placeholder="Search items…" aria-label="Search or select an item" role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="item-options" autocomplete="off"><button type="button" id="item-clear" class="item-clear" aria-label="Clear item filter" title="Clear item filter" hidden disabled>×</button><div id="item-options" class="item-menu" role="listbox" aria-label="Items" hidden></div></div></div></th>
   <th scope="col" class="filter-header" aria-sort="none" id="sort-header-1"><button type="button" class="sort-button" id="sort-button-1">Shop</button><div class="header-filter"><details id="shop" class="shop-picker"><summary><span id="shop-label">All shops</span></summary><div class="shop-menu"><div class="shop-actions"><button id="shop-all" type="button">Select all</button><button id="shop-none" type="button">Clear all</button></div><div id="shop-options"></div></div></details></div></th>
   <th scope="col" aria-sort="none" id="sort-header-2"><button type="button" class="sort-button" id="sort-button-2">Cost</button></th>
   <th scope="col" class="filter-header" aria-sort="none" id="sort-header-3"><button type="button" class="sort-button" id="sort-button-3">Currency</button><div class="header-filter"><select id="currency" aria-label="Currency"><option value="">All currencies</option></select></div></th>
   <th scope="col" aria-sort="none" id="sort-header-4"><button type="button" class="sort-button" id="sort-button-4">Daily limit</button></th>
   <th scope="col" aria-sort="none" id="sort-header-5"><button type="button" class="sort-button" id="sort-button-5">Quantity</button></th>
-</tr></thead><tbody id="results"></tbody></table></div></main>
+</tr></thead></table></div><div class="table-container" id="table-container" tabindex="0" role="region" aria-label="Shop offers"><table class="data-table"><colgroup><col style="width:var(--column-0,195px)"><col style="width:var(--column-1,165px)"><col style="width:var(--column-2,70px)"><col style="width:var(--column-3,150px)"><col style="width:var(--column-4,100px)"><col style="width:var(--column-5,90px)"></colgroup><thead class="sr-header"><tr><th scope="col"><span>Item</span></th><th scope="col"><span>Shop</span></th><th scope="col"><span>Cost</span></th><th scope="col"><span>Currency</span></th><th scope="col"><span>Daily limit</span></th><th scope="col"><span>Quantity</span></th></tr></thead><tbody id="results"></tbody></table></div></div></main>
 <script>
 'use strict';
 
@@ -239,17 +243,47 @@ function fitTableWidth() {
   probe.append(head, body);
   document.body.append(probe);
   try {
-    const width = Math.ceil(probe.getBoundingClientRect().width);
-    if (width > 0) main.style.setProperty('--table-width', width + 'px');
-    const itemWidth = Math.ceil(headerRow.children[0].getBoundingClientRect().width);
-    if (itemWidth > 0) $('item-column').style.width = itemWidth + 'px';
+    // Use identical measured widths in the independent header and data tables.
+    const widths = Array.from(headerRow.children, cell => Math.ceil(cell.getBoundingClientRect().width));
+    if (widths.every(width => width > 0)) {
+      widths.forEach((width, index) => main.style.setProperty('--column-' + index, width + 'px'));
+      main.style.setProperty('--table-width', widths.reduce((sum, width) => sum + width, 0) + 'px');
+    }
     // Keep filters flush with the right edge of the table, not its scrollbar.
     const gutter = Math.max(0, scroller.offsetWidth - scroller.clientWidth);
     main.style.setProperty('--table-gutter', gutter + 'px');
+    syncHeaderScroll();
   } finally {
     probe.remove();
   }
 }
+
+function syncHeaderScroll() {
+  $('header-table').style.transform = 'translateX(' + (-$('table-container').scrollLeft) + 'px)';
+}
+
+function scrollToListStart() {
+  const scroller = $('table-container');
+  scroller.scrollTop = 0;
+  scroller.scrollLeft = 0;
+  syncHeaderScroll();
+}
+
+$('table-container').addEventListener('scroll', syncHeaderScroll, { passive: true });
+// On narrow screens, keyboard navigation to an offscreen header should reveal it.
+$('table-heading').addEventListener('focusin', e => {
+  const th = e.target.closest('th');
+  if (!th) return;
+  const viewport = $('table-heading').getBoundingClientRect();
+  const cell = th.getBoundingClientRect();
+  const scroller = $('table-container');
+  if (cell.left < viewport.left) {
+    scroller.scrollLeft += cell.left - viewport.left;
+  } else if (cell.right > viewport.right && cell.width <= viewport.width) {
+    scroller.scrollLeft += cell.right - viewport.right;
+  }
+  syncHeaderScroll();
+});
 
 function populate(id, col, label) {
   const el = $(id), old = el.value;
@@ -509,6 +543,7 @@ $('reset').onclick = () => {
   sortColumn = -1;
   sortDirection = 1;
   render();
+  scrollToListStart();
 };
 loadData();
 </script></body></html>
