@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Norroth Shop Browser</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#141414;color:#ddd;font:14px Arial,sans-serif}main{height:100vh;height:100dvh;display:flex;flex-direction:column;padding:20px;gap:12px}h1{color:#d4b578;margin:0;font-size:26px}p{margin:0;color:#aaa}.controls{display:flex;flex-wrap:wrap;gap:10px}input,select,button{background:#242424;color:#eee;border:1px solid #555;border-radius:5px;padding:10px;font:inherit;max-width:100%}input{flex:1;min-width:180px}button,select,th{cursor:pointer}button:hover{background:#404040}#status{color:#aaa;font-size:13px}.table-container{overflow:auto;flex:1;min-height:0}table{width:auto;max-width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap}th{position:sticky;top:0;z-index:1;background:#30291f;color:#d4b578;text-align:left;padding:0}th button{border:0;background:transparent;color:inherit;width:100%;text-align:left;padding:12px 9px;border-radius:0;font-weight:bold}td{padding:9px;border-bottom:1px solid #303030}td:nth-child(1){max-width:320px;white-space:normal;overflow-wrap:anywhere}td:nth-child(2){max-width:180px;white-space:normal;overflow-wrap:anywhere}td:nth-child(4){max-width:165px;white-space:normal;overflow-wrap:anywhere}tr:nth-child(even){background:#1c1c1c}tbody tr:hover{background:#333027}.muted-value{color:transparent}td:nth-child(3){text-align:right}th:nth-child(5),th:nth-child(6),th:nth-child(5) button,th:nth-child(6) button,td:nth-child(5),td:nth-child(6){text-align:center}@media(max-width:600px){main{padding:10px;gap:8px}h1{font-size:21px}.controls>*{flex:1 1 40%;min-width:0}.controls input{flex-basis:100%}}
+*{box-sizing:border-box}body{margin:0;background:#141414;color:#ddd;font:14px Arial,sans-serif}main{--page-padding:20px;width:calc(var(--table-width,820px) + var(--page-padding) + var(--page-padding) + var(--table-gutter,0px));max-width:100%;margin-inline:auto;height:100vh;height:100dvh;display:flex;flex-direction:column;padding:var(--page-padding);gap:12px}h1{color:#d4b578;margin:0;font-size:26px}p{margin:0;color:#aaa}.controls{display:flex;flex-wrap:wrap;gap:10px;margin-inline-end:var(--table-gutter,0px)}input,select,button{background:#242424;color:#eee;border:1px solid #555;border-radius:5px;padding:10px;font:inherit;max-width:100%}input{flex:1;min-width:180px}button,select,th{cursor:pointer}button:hover{background:#404040}#status{color:#aaa;font-size:13px}.table-container{overflow:auto;flex:1;min-height:0;scrollbar-gutter:stable}table{width:100%;max-width:100%;border-collapse:separate;border-spacing:0;white-space:nowrap}th{position:sticky;top:0;z-index:1;background:#30291f;color:#d4b578;text-align:left;padding:0}th button{border:0;background:transparent;color:inherit;width:100%;text-align:left;padding:12px 9px;border-radius:0;font-weight:bold}td{padding:9px;border-bottom:1px solid #303030}td:nth-child(1){max-width:320px;white-space:normal;overflow-wrap:anywhere}td:nth-child(2){max-width:180px;white-space:normal;overflow-wrap:anywhere}td:nth-child(4){max-width:165px;white-space:normal;overflow-wrap:anywhere}tr:nth-child(even){background:#1c1c1c}tbody tr:hover{background:#333027}.muted-value{color:transparent}td:nth-child(3){text-align:right}th:nth-child(5),th:nth-child(6),th:nth-child(5) button,th:nth-child(6) button,td:nth-child(5),td:nth-child(6){text-align:center}@media(max-width:600px){main{--page-padding:10px;gap:8px}h1{font-size:21px}.controls>*{flex:1 1 40%;min-width:0}.controls input{flex-basis:100%}}
 .shop-picker{position:relative;min-width:150px}.shop-picker summary{list-style:none;background:#242424;color:#eee;border:1px solid #555;border-radius:5px;padding:10px;cursor:pointer}.shop-picker summary::-webkit-details-marker{display:none}.shop-picker summary::after{content:' ▾';float:right;margin-left:12px}.shop-menu{position:absolute;top:calc(100% + 4px);left:0;z-index:10;background:#242424;border:1px solid #555;border-radius:5px;padding:8px;min-width:220px;max-width:90vw;max-height:45vh;overflow:auto;box-shadow:0 6px 20px #0008}.shop-menu label{display:flex;align-items:center;gap:8px;padding:7px;cursor:pointer;white-space:nowrap}.shop-menu input{flex:none;min-width:0;margin:0;accent-color:#d4b578}.shop-actions{display:flex;gap:6px;margin-bottom:5px}.shop-actions button{padding:6px 9px}
 .item-picker{position:relative;display:flex;flex:1 1 240px;min-width:180px}
 .item-picker #search{flex:1 1 auto;min-width:0;width:0;border-radius:5px 0 0 5px}
@@ -147,6 +147,7 @@ async function loadData() {
     itemNames = [...new Set(rows.map(r => r[0]))].sort((a, b) => a.localeCompare(b));
     populateShops();
     populate('currency', 3, 'All currencies');
+    fitTableWidth();
   } catch (e) {
     loadError = 'Could not load shop data: ' + e.message +
       (rows.length ? '. Showing previously loaded data.' : '. Try refreshing.');
@@ -156,6 +157,51 @@ async function loadData() {
     $('refresh').disabled = false;
     render();
     updateItemMenu();
+  }
+}
+
+// Measure the natural width of the full dataset once, unaffected by filters.
+function fitTableWidth() {
+  const main = document.querySelector('main');
+  const scroller = document.querySelector('.table-container');
+  const probe = document.createElement('table');
+  probe.setAttribute('aria-hidden', 'true');
+  Object.assign(probe.style, {
+    position: 'fixed', left: '-10000px', top: '0',
+    visibility: 'hidden', pointerEvents: 'none',
+    width: 'max-content', maxWidth: 'none'
+  });
+  const head = document.createElement('thead');
+  const headerRow = document.createElement('tr');
+  headers.forEach(label => {
+    const th = document.createElement('th');
+    const button = document.createElement('button');
+    button.tabIndex = -1;
+    button.textContent = label;
+    th.append(button);
+    headerRow.append(th);
+  });
+  head.append(headerRow);
+  const body = document.createElement('tbody');
+  rows.forEach(row => {
+    const tr = document.createElement('tr');
+    row.forEach(value => {
+      const td = document.createElement('td');
+      td.textContent = value;
+      tr.append(td);
+    });
+    body.append(tr);
+  });
+  probe.append(head, body);
+  document.body.append(probe);
+  try {
+    const width = Math.ceil(probe.getBoundingClientRect().width);
+    if (width > 0) main.style.setProperty('--table-width', width + 'px');
+    // Keep filters flush with the right edge of the table, not its scrollbar.
+    const gutter = Math.max(0, scroller.offsetWidth - scroller.clientWidth);
+    main.style.setProperty('--table-gutter', gutter + 'px');
+  } finally {
+    probe.remove();
   }
 }
 
