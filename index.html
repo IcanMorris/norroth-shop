@@ -47,6 +47,8 @@ th:nth-child(4){min-width:150px}
 .bundle-trigger{display:inline;padding:0;border:0;border-radius:2px;background:none;color:inherit;font:inherit;line-height:inherit;text-align:inherit;white-space:nowrap;text-decoration:underline dotted #b99b62;text-underline-offset:3px;cursor:help;max-width:none}
 .bundle-trigger:hover,.bundle-trigger:focus-visible,.bundle-trigger[aria-expanded="true"]{background:none;color:#f0d7a2;outline:none}
 .bundle-trigger:focus-visible{outline:1px solid #d4b578;outline-offset:3px}
+.bundle-table-price{display:inline-flex;align-items:baseline;gap:6px;justify-content:flex-end;font-variant-numeric:tabular-nums}
+.bundle-table-price del{color:#aaa;font-size:.85em}
 .bundle-popover{position:fixed;z-index:50;width:max-content;max-width:min(440px,calc(100vw - 20px));max-height:calc(100dvh - 20px);overflow:auto;padding:12px 14px;background:#242424;color:#ddd;border:1px solid #746347;border-radius:6px;box-shadow:0 6px 24px #000b;font-size:13px;line-height:1.45;overflow-wrap:anywhere;overscroll-behavior:contain}
 .bundle-popover[hidden]{display:none}
 .bundle-popover-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:8px}
@@ -304,9 +306,14 @@ function fitTableWidth() {
   const body = document.createElement('tbody');
   rows.forEach(row => {
     const tr = document.createElement('tr');
-    row.forEach(value => {
+    row.forEach((value,i) => {
       const td = document.createElement('td');
-      td.textContent = value;
+      if (i === 2 && rowMeta.get(row)?.file === bundleFile) {
+        const button = document.createElement('button');
+        button.className = 'bundle-trigger bundle-table-price';
+        appendBundlePrice(button,rowMeta.get(row).oldPrice,value);
+        td.append(button);
+      } else td.textContent = value;
       tr.append(td);
     });
     body.append(tr);
@@ -582,12 +589,16 @@ function bundleDateLine(parent, label, value, raw = false) {
   if (value) parent.append(bundleElement('div','bundle-date',label + ': ' + (raw ? value : bundleDisplayDate(value))));
 }
 
+function appendBundlePrice(parent, oldPrice, currentPrice) {
+  if (oldPrice != null && oldPrice !== '' && bundleNumber(oldPrice) !== bundleNumber(currentPrice)) {
+    parent.append(bundleElement('del','',bundleFormatNumber(oldPrice)));
+  }
+  parent.append(bundleElement('span','',bundleFormatNumber(currentPrice)));
+}
+
 function bundlePriceLine(b) {
   const price = bundleElement('div','bundle-price');
-  if (b.old_price != null && b.old_price !== '' && bundleNumber(b.old_price) !== bundleNumber(b.cost)) {
-    price.append(bundleElement('del','',bundleFormatNumber(b.old_price)));
-  }
-  price.append(bundleElement('span','',bundleFormatNumber(b.cost) + ' ' + b.currency));
+  appendBundlePrice(price, b.old_price, b.cost);
   return price;
 }
 
@@ -794,7 +805,10 @@ function render() {
         const button = document.createElement('button');
         button.type = 'button';
         button.className = 'bundle-trigger';
-        button.textContent = v;
+        if (i === 2) {
+          button.classList.add('bundle-table-price');
+          appendBundlePrice(button,rowMeta.get(r).oldPrice,v);
+        } else button.textContent = v;
         button.setAttribute('aria-haspopup', 'dialog');
         button.setAttribute('aria-controls', 'bundle-popover');
         button.setAttribute('aria-expanded', 'false');
