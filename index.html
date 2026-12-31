@@ -638,7 +638,7 @@ function renderBundlePriceHistory(parent,row) {
     const version = bundleElement('section','bundle-version');
     const price = bundlePriceLine(b);
     price.append(bundleElement('span','bundle-tag' + (b.status === 'ENDED' ? ' ended' : ''),
-      matches.has(b) ? 'Current' : b.status === 'ACTIVE' ? 'Active' : 'Ended'));
+      b.test_entry === true ? 'Test entry' : matches.has(b) ? 'Current' : b.status === 'ACTIVE' ? 'Active' : 'Ended'));
     version.append(price);
     // Prefer curated availability over observed timestamps. They are separate kinds of evidence.
     if (b.available_from && b.available_until) {
