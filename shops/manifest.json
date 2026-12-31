@@ -29,13 +29,13 @@
       "file": "event.csv",
       "name": "Event",
       "defaultEnabled": true,
-      "last_change": "2026-12-30"
+      "last_change": "2026-12-31"
     },
     {
       "file": "event_winterdays.csv",
       "name": "Event | Winterdays",
       "defaultEnabled": false,
-      "last_change": "2026-12-30"
+      "last_change": "2026-12-31"
     },
     {
       "file": "guild.csv",
@@ -78,6 +78,12 @@
       "name": "Merchant L50",
       "defaultEnabled": true,
       "last_change": "2026-12-30"
+    },
+    {
+      "file": "celestial_market_bundles.csv",
+      "name": "Celestial Market | Bundles",
+      "defaultEnabled": false,
+      "last_change": "2026-12-31"
     }
   ]
 }

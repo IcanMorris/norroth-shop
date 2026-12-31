@@ -1,0 +1,191 @@
+{
+  "version": 1,
+  "bundles": [
+    {
+      "item": "Alchemist's Secret",
+      "currency": "Norroth Coins",
+      "cost": 99,
+      "old_price": 249,
+      "contents": [
+        {
+          "item": "Medium Health Potion",
+          "quantity": 50
+        },
+        {
+          "item": "Red Bensil Seeds",
+          "quantity": 300
+        },
+        {
+          "item": "Low Quality Fish Oil",
+          "quantity": 50
+        },
+        {
+          "item": "Spirit Essence",
+          "quantity": 50000
+        },
+        {
+          "item": "Server Experience Boost",
+          "quantity": 1
+        }
+      ],
+      "source_expiration": "2027-01-03 23:59:59",
+      "first_seen": "2026-12-31T17:48:44.320Z",
+      "last_seen": "2026-12-31T20:08:00.332Z",
+      "first_absent": null,
+      "available_from": null,
+      "available_until": null,
+      "status": "ACTIVE",
+      "daily_limit": null,
+      "quantity": 1
+    },
+    {
+      "item": "Winterdays Event",
+      "currency": "Norroth Coins",
+      "cost": 109,
+      "old_price": 159,
+      "contents": [
+        {
+          "item": "Candy Cane",
+          "quantity": 50
+        }
+      ],
+      "source_expiration": null,
+      "first_seen": "2026-12-31T17:48:44.320Z",
+      "last_seen": "2026-12-31T20:08:00.332Z",
+      "first_absent": null,
+      "available_from": null,
+      "available_until": null,
+      "status": "ACTIVE",
+      "daily_limit": null,
+      "quantity": 1
+    },
+    {
+      "item": "Dungeon Raider Bundle T2",
+      "currency": "Norroth Coins",
+      "cost": 349,
+      "old_price": 649,
+      "contents": [
+        {
+          "item": "Medium Rejuvenation Potion",
+          "quantity": 20
+        },
+        {
+          "item": "Bag Full of Keys V2",
+          "quantity": 1
+        },
+        {
+          "item": "Teleportation Scroll",
+          "quantity": 20
+        }
+      ],
+      "source_expiration": "2027-01-03 23:59:59",
+      "first_seen": "2026-12-31T17:48:44.320Z",
+      "last_seen": "2026-12-31T20:08:00.332Z",
+      "first_absent": null,
+      "available_from": null,
+      "available_until": null,
+      "status": "ACTIVE",
+      "daily_limit": null,
+      "quantity": 1
+    },
+    {
+      "item": "Jingle ’n Joy",
+      "currency": "Norroth Coins",
+      "cost": 499,
+      "old_price": 747,
+      "contents": [
+        {
+          "item": "Pet Skin Winterdays",
+          "quantity": 1
+        },
+        {
+          "item": "Gravestone: Winterdays",
+          "quantity": 1
+        },
+        {
+          "item": "Tiny Noble Potion",
+          "quantity": 1
+        }
+      ],
+      "source_expiration": null,
+      "first_seen": "2026-12-31T17:48:44.320Z",
+      "last_seen": "2026-12-31T20:08:00.332Z",
+      "first_absent": null,
+      "available_from": null,
+      "available_until": null,
+      "status": "ACTIVE",
+      "daily_limit": null,
+      "quantity": 1
+    },
+    {
+      "item": "Jingle ’n Joy II",
+      "currency": "Norroth Coins",
+      "cost": 999,
+      "old_price": 1796,
+      "contents": [
+        {
+          "item": "Effect: Winterdays Snow",
+          "quantity": 1
+        },
+        {
+          "item": "Skin: Snowman",
+          "quantity": 1
+        },
+        {
+          "item": "White Angelic Aura",
+          "quantity": 1
+        },
+        {
+          "item": "Noble Potion",
+          "quantity": 1
+        }
+      ],
+      "source_expiration": null,
+      "first_seen": "2026-12-31T17:48:44.320Z",
+      "last_seen": "2026-12-31T20:08:00.332Z",
+      "first_absent": null,
+      "available_from": null,
+      "available_until": null,
+      "status": "ACTIVE",
+      "daily_limit": null,
+      "quantity": 1
+    },
+    {
+      "item": "Crafter Bundle",
+      "currency": "Norroth Coins",
+      "cost": 999,
+      "old_price": 1982,
+      "contents": [
+        {
+          "item": "Spirit Essence",
+          "quantity": 5000
+        },
+        {
+          "item": "Server Crafting Boost",
+          "quantity": 2
+        },
+        {
+          "item": "Item Revival",
+          "quantity": 1
+        },
+        {
+          "item": "Empowered Identification Scroll",
+          "quantity": 10
+        },
+        {
+          "item": "Golden Jewel Extractor",
+          "quantity": 5
+        }
+      ],
+      "source_expiration": "2027-01-03 23:59:59",
+      "first_seen": "2026-12-31T17:48:44.320Z",
+      "last_seen": "2026-12-31T20:08:00.332Z",
+      "first_absent": null,
+      "available_from": null,
+      "available_until": null,
+      "status": "ACTIVE",
+      "daily_limit": null,
+      "quantity": 1
+    }
+  ]
+}
